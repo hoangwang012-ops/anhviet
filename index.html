@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="vi" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUYỆN DỊCH ANH SANG VIỆT </title>
+<style>
+   { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #f0f4f8;
+    color: #0f172a;
+    margin: 0;
+    padding: 0;
+    line-height: 1.7;
+    font-size: 17px;
+  }
+  header {
+    background: #065f46;
+    color: white;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+  }
+  .header-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  header h1 { margin: 0; font-size: 45px; }
+  header p { margin: 4px 0 0; font-size: 22px; color: #ccfbf1; }
+
+  .nav-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tab-btn {
+    padding: 11px 20px;
+    border: none;
+    border-radius: 10px;
+    font-size: 22px;
+    font-weight: bold;
+    cursor: pointer;
+    background-color: rgba(255,255,255,0.2);
+    color: white;
+  }
+  .tab-btn.active {
+    background-color: #ffffff;
+    color: #065f46;
+  }
+  .tab-guide {
+    background-color: #f59e0b;
+    color: #ffffff;
+  }
+
+  .guide-box {
+    max-width: 960px;
+    margin: 14px auto 0;
+    background: #eff6ff;
+    border: 2px solid #3b82f6;
+    border-radius: 12px;
+    padding: 18px 22px;
+    color: #1e3a8a;
+    font-size: 22px;
+  }
+  .guide-box h3 { margin: 0; font-size: 19px; color: #1d4ed8; }
+  .guide-box ul { margin: 10px 0 0; padding-left: 22px; }
+  .guide-box li { margin-bottom: 8px; }
+
+  .toolbar {
+    max-width: 960px;
+    margin: 14px auto 0;
+    background: white;
+    padding: 14px 18px;
+    border-radius: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid #cbd5e1;
+    font-size: 20px;
+  }
+  .toolbar select, .toolbar button {
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid #94a3b8;
+    font-size: 20px;
+    font-weight: bold;
+    background: #f8fafc;
+    cursor: pointer;
+  }
+
+  main {
+    max-width: 960px;
+    margin: 18px auto 50px;
+    padding: 0 14px;
+  }
+  .hidden { display: none !important; }
+
+  .tier-header {
+    background: #ecfdf5;
+    border-left: 5px solid #059669;
+    padding: 16px 20px;
+    border-radius: 10px;
+    margin: 24px 0 12px;
+  }
+  .tier-header h2 { margin: 0 0 6px; font-size: 22px; color: #065f46; }
+  .tier-header p { margin: 0; font-size: 22px; color: #334155; }
+
+  .card {
+    background: white;
+    border-radius: 14px;
+    padding: 20px 22px;font-size: 22px;
+    margin-bottom: 18px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+  }
+  .en-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    padding: 14px 18px;
+    border-radius: 10px;
+    font-size: 22px;
+    font-weight: bold;
+    color: #0f172a;
+    margin: 12px 0;
+  }
+  .layer-item {
+    background: #f1f5f9;
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    font-size: 22px;
+  }
+  .vi-model {
+    background: #dcfce7;
+    border: 1px solid #86efac;
+    padding: 14px 18px;
+    border-radius: 10px;
+    color: #14532d;
+    font-weight: bold;
+    font-size: 22px;
+    margin-top: 12px;
+  }
+
+  .topic-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .topic-btn {
+    padding: 11px 20px;
+    border-radius: 12px;
+    border: 2px solid #cbd5e1;
+    background: white;
+    font-size: 22px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #334155;
+  }
+  .topic-btn.active {
+    background: #065f46;
+    color: white;
+    border-color: #065f46;
+  }
+
+  .stats-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    padding: 14px 18px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    font-weight: bold;
+    color: #92400e;
+    font-size: 22px;
+  }
+
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .filter-btn {
+    padding: 9px 16px;
+    border-radius: 20px;
+    border: 1px solid #cbd5e1;
+    background: white;
+    font-size: 22px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #334155;
+  }
+  .filter-btn.active {
+    background: #0d9488;
+    color: white;
+    border-color: #0d9488;
+  }
+
+  .hints-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 12px 0;
+    font-size: 22px;
+  }
+  @media (max-width: 700px) {
+    .hints-grid { grid-template-columns: 1fr; }
+  }
+  .hint-box {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    padding: 10px 14px;
+    border-radius: 8px;
+  }
+
+  textarea {
+    width: 100%;
+    padding: 14px;
+    border: 2px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 22px;
+    font-family: inherit;
+    margin-top: 10px;
+    outline: none;
+  }
+  textarea:focus { border-color: #0d9488; }
+
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .btn {
+    padding: 10px 16px;
+    border-radius: 8px;
+    border: none;
+    font-size: 22px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .btn-check { background: #059669; color: white; }
+  .btn-speak { background: #0284c7; color: white; }
+  .btn-mic { background: #e11d48; color: white; }
+  .btn-hint { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+  .btn-ans { background: #e2e8f0; color: #1e293b; }
+
+  .feedback {
+    margin-top: 12px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    font-size: 22px;
+    font-weight: bold;
+  }
+  .fb-ok { background: #dcfce7; border: 1px solid #4ade80; color: #166534; }
+  .fb-err { background: #fee2e2; border: 1px solid #f87171; color: #991b1b; }
+</style>
+</head>
+<body>
+
+<header>
+    <div class="header-inner">
+    <div>
+      <h1>E→V • LUYỆN DỊCH ANH SANG VIỆT •</h1>
+      <p>Đời sống hằng ngày • Giao tiếp công sở • Phân tích S / V / Adv</p>
+    </div>
+    <div class="nav-tabs">
+      <button type="button" id="tab-lessons" class="tab-btn active" onclick="switchTab('lessons')">📘 Bài Học Phân Tích</button>
+      <button type="button" id="tab-practice" class="tab-btn" onclick="switchTab('practice')">✍️ Bài Tập Thực Hành</button>
+      <button type="button" class="tab-btn tab-guide" onclick="toggleGuide()">❓ Hướng Dẫn</button>
+    </div>
+  </div>
+</header>
+
+<div id="guideBox" class="guide-box hidden">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h3>📌 HƯỚNG DẪN SỬ DỤNG TRANG LUYỆN DỊCH</h3>
+    <button type="button" class="btn btn-ans" onclick="toggleGuide()">✖ Đóng</button>
+  </div>
+  <ul>
+    <li><strong>Bước 1 - Xem Bài Học Phân Tích:</strong> Đọc cách tách câu theo cấu trúc <em>Chủ ngữ (S) → Động từ (V) → Mở rộng (Adv)</em> và bấm <strong>🔊 Nghe câu Tiếng Anh</strong> để luyện phát âm chuẩn.</li>
+    <li><strong>Bước 2 - Chọn Chủ Đề & Cấp Độ:</strong> Chuyển sang tab <strong>✍️ Bài Tập Thực Hành</strong>, chọn chủ đề <em>🌿 Đời sống hằng ngày</em> hoặc <em>💼 Giao tiếp công sở</em> (hoặc xem tất cả 36 câu).</li>
+    <li><strong>Bước 3 - Nhập hoặc đọc bản dịch:</strong> Gõ câu tiếng Việt vào ô trống (hệ thống tự chấm sau 1,2 giây) hoặc bấm <strong>🎤 Nói tiếng Việt</strong> để nhập bằng giọng nói.</li>
+    <li><strong>Bước 4 - Xem gợi ý & Đáp án:</strong> Dùng nút <strong>💡 Từ vựng</strong> khi gặp từ mới và <strong>📖 Đáp án mẫu</strong> để đối chiếu cách dịch tự nhiên nhất.</li>
+    <li><strong>Tính điểm:</strong> Đạt từ <strong>60% ý chính</strong> trở lên sẽ được cộng <strong>+10 điểm</strong> cho mỗi câu hoàn thành.</li>
+  </ul>
+</div>
+
+<div class="toolbar">
+  <div>
+    <span>🎙️ Giọng đọc tiếng Anh: </span>
+    <select id="voiceSelect" onclick="loadVoices()"></select>
+    <button type="button" onclick="loadVoices()">🔄 Nạp giọng</button>
+  </div>
+  <div>
+    <span>⚡ Tốc độ: </span>
+    <select id="rateSelect">
+      <option value="0.75">0.75x (Chậm rõ)</option>
+      <option value="0.95" selected>1.0x (Chuẩn)</option>
+      <option value="1.15">1.15x (Nhanh)</option>
+    </select>
+    <button type="button" onclick="stopAudio()">⏹ Dừng đọc</button>
+  </div>
+</div>
+
+<main>
+  <section id="sec-lessons"></section>
+
+  <section id="sec-practice" class="hidden">
+    <div class="topic-bar">
+      <button type="button" class="topic-btn active" onclick="setTopic('all', this)">📚 TẤT CẢ CHỦ ĐỀ (36 câu)</button>
+      <button type="button" class="topic-btn " onclick="setTopic('daily', this)">🌿 ĐỜI SỐNG HẰNG NGÀY (18 câu)</button>
+      <button type="button" class="topic-btn " onclick="setTopic('office', this)">💼 GIAO TIẾP CÔNG SƠ (18 câu)</button>
+    <div class="topic-bar">
+  <button type="button" class="topic-btn active" onclick="setTopic('all', this)">📚 TẤT CẢ CHỦ ĐỀ (216 câu)</button>
+  <button type="button" class="topic-btn" onclick="setTopic('daily', this)">🌿 ĐỜI SỐNG (36 câu)</button>
+  <button type="button" class="topic-btn" onclick="setTopic('office', this)">💼 CÔNG SỞ (36 câu)</button>
+  <button type="button" class="topic-btn" onclick="setTopic('travel', this)">✈️ DU LỊCH (36 câu)</button>
+  <button type="button" class="topic-btn" onclick="setTopic('health', this)">🏥 Y TẾ (36 câu)</button>
+  <button type="button" class="topic-btn" onclick="setTopic('tech', this)">💻 CÔNG NGHỆ (36 câu)</button>
+  <button type="button" class="topic-btn" onclick="setTopic('business', this)">📈 THƯƠNG MẠI (36 câu)</button>
+</div>
+
+</div>
+
+    <div class="stats-bar">
+      <span id="scoreText">🏆 Điểm: 0 điểm</span>
+      <span id="progressText">✅ Hoàn thành: 0 / 36 câu</span>
+      <button type="button" class="btn btn-ans" onclick="resetProgress()">↺ Làm lại từ đầu</button>
+    </div>
+
+    <div class="filter-bar">
+      <button type="button" class="filter-btn active"  onclick="setFilter('all', this)">Tất cả cấp độ</button>
+      <button type="button" class="filter-btn " onclick="setFilter('1', this)">1. Câu đơn</button>
+     <button type="button" class="filter-btn" onclick="setFilter('2', this)">2. Câu đơn mở rộng</button>
+      <button type="button" class="filter-btn" onclick="setFilter('3', this)">3. Câu kép</button>
+      <button type="button" class="filter-btn" onclick="setFilter('4', this)">4. Câu kép mở rộng</button>
+      <button type="button" class="filter-btn" onclick="setFilter('5', this)">5. Câu phức</button>
+      <button type="button" class="filter-btn" onclick="setFilter('6', this)">6. Đoạn văn</button>
+    </div>
+
+    <div id="practiceList"></div>
+  </section>
+</main>
+
+<script>
+var LESSONS = [
+  {
+    tierTitle: "1. Câu đơn cơ bản (S + V + O)",
+    tierDesc: "Xác định Chủ ngữ (S), Động từ chia thì (V) và Tân ngữ (O) để dịch sang tiếng Việt tự nhiên.",
+en: "Volunteers clean the beach.",
+layers: [
+"Chủ ngữ (S): Volunteers → Các tình nguyện viên",
+"Động từ (V): clean → dọn dẹp (thì hiện tại đơn)",
+"Tân ngữ (O): the beach → bãi biển"
+],
+vi: "Các tình nguyện viên dọn dẹp bãi biển."
+},
+{
+tierTitle: "2. Câu đơn mở rộng (Chủ ngữ → Động từ → Trạng ngữ)",
+tierDesc: "Dịch ngược cụm danh từ Chủ ngữ và sắp xếp Trạng ngữ theo trật tự Cách thức → Nơi chốn → Thời gian.",
+en: "Young local volunteers enthusiastically clean up plastic waste along the beach every Sunday morning.",
+layers: [
+"Mở rộng S: Young local volunteers → Những tình nguyện viên trẻ tuổi ở địa phương",
+"Mở rộng V: enthusiastically clean up plastic waste → nhiệt tình dọn dẹp rác thải nhựa",
+"Mở rộng Adv: along the beach every Sunday morning → dọc bãi biển vào mỗi sáng Chủ nhật"
+],
+vi: "Những tình nguyện viên trẻ tuổi ở địa phương nhiệt tình dọn dẹp rác thải nhựa dọc bãi biển vào mỗi sáng Chủ nhật."
+},
+{
+tierTitle: "3. Câu kép cơ bản (Compound Sentences)",
+tierDesc: "Tách câu tại liên từ (and, but, so, yet) thành hai vế độc lập và dịch trọn vẹn từng vế.",
+en: "The weather was chilly, but the athletes still trained.",
+layers: [
+"Vế 1: The weather was chilly → Thời tiết se lạnh",
+"Liên từ: but → nhưng",
+"Vế 2: the athletes still trained → các vận động viên vẫn tập luyện"
+],
+vi: "Thời tiết se lạnh, nhưng các vận động viên vẫn tập luyện."
+},
+{
+tierTitle: "4. Câu kép mở rộng (Mở rộng S, V, Adv ở cả hai vế)",
+tierDesc: "Giải mã các cụm Chủ ngữ dài và Trạng ngữ chỉ nơi chốn, thời gian ở từng mệnh đề của câu kép.",
+en: "Heavy rain suddenly poured down in the city center, so the delivery team carefully drove their motorbikes to bring food to customers on time.",
+layers: [
+"Vế 1: Heavy rain suddenly poured down in the city center → Mưa lớn bất ngờ trút xuống ở trung tâm thành phố",
+"Vế 2: so the delivery team carefully drove their motorbikes to bring food to customers on time → vì vậy đội giao hàng đã cẩn thận lái xe máy để mang đồ ăn tới khách hàng đúng giờ"
+],
+vi: "Mưa lớn bất ngờ trút xuống ở trung tâm thành phố, vì vậy đội giao hàng đã cẩn thận lái xe máy để mang đồ ăn tới khách hàng đúng giờ."
+},
+{
+tierTitle: "5. Câu phức (Complex Sentences: because, although, when, if, who, which)",
+tierDesc: "Nhận diện mệnh đề chính và mệnh đề phụ thuộc nối bằng liên từ phụ thuộc hoặc đại từ quan hệ.",
+en: "Although it rained heavily in the morning, the marathon still took place on schedule because the organizers had prepared thoroughly.",
+layers: [
+"Mệnh đề nhượng bộ (Although): Mặc dù trời mưa tầm tã vào buổi sáng,",
+"Mệnh đề chính: cuộc thi chạy marathon vẫn diễn ra đúng lịch trình",
+"Mệnh đề nguyên nhân (because): vì ban tổ chức đã chuẩn bị kỹ lưỡng."
+],
+vi: "Mặc dù trời mưa tầm tã vào buổi sáng, cuộc thi chạy marathon vẫn diễn ra đúng lịch trình vì ban tổ chức đã chuẩn bị kỹ lưỡng."
+},
+{
+tierTitle: "6. Đoạn văn hoàn chỉnh (Paragraph Translation)",
+tierDesc: "Dịch từng câu theo khung S-V-Adv và giữ mạch liên kết mượt mà qua các từ nối (After that, Thanks to...).",
+en: "Every morning, Minh wakes up at six and jogs around the coastal park to stay healthy. After that, he spends thirty minutes listening to English podcasts before going to the office. Thanks to keeping this habit daily, his listening skills have improved noticeably.",
+layers: [
+"Câu 1: Mỗi buổi sáng, Minh thức dậy lúc sáu giờ và chạy bộ quanh công viên ven biển để giữ sức khỏe.",
+"Câu 2: Sau đó, cậu dành ba mươi phút nghe podcast tiếng Anh trước khi đến văn phòng.",
+"Câu 3: Nhờ duy trì thói quen này hằng ngày, kỹ năng nghe của cậu đã tiến bộ rõ rệt."
+],
+vi: "Mỗi buổi sáng, Minh thức dậy lúc sáu giờ và chạy bộ quanh công viên ven biển để giữ sức khỏe. Sau đó, cậu dành ba mươi phút nghe podcast tiếng Anh trước khi đến văn phòng. Nhờ duy trì thói quen này hằng ngày, kỹ năng nghe của cậu đã tiến bộ rõ rệt."
+}
+];
+var EXERCISES = [
+// ================= CHỦ ĐỀ 1: ĐỜI SỐNG HẰNG NGÀY (18 CÂU) =================
+{ id: 1, topic: "daily", tier: "1", label: "[Đời sống] Câu đơn 1", en: "Students read English books.", s: "Students (Sinh viên)", v: "read (đọc)", adv: "English books (sách tiếng Anh)", vocab: "students: sinh viên, read: đọc", model: "Sinh viên đọc sách tiếng Anh.", keys: ["sinh viên", "học sinh", "đọc", "sách", "tiếng anh"] },
+{ id: 2, topic: "daily", tier: "1", label: "[Đời sống] Câu đơn 2", en: "The doctor examines patients.", s: "The doctor (Bác sĩ)", v: "examines (khám)", adv: "patients (bệnh nhân)", vocab: "doctor: bác sĩ, examine: khám bệnh, patient: bệnh nhân", model: "Bác sĩ khám bệnh nhân.", keys: ["bác sĩ", "khám", "bệnh nhân"] },
+{ id: 3, topic: "daily", tier: "1", label: "[Đời sống] Câu đơn 3", en: "The chef cooked a delicious meal.", s: "The chef (Đầu bếp)", v: "cooked (đã nấu)", adv: "a delicious meal (một bữa ăn ngon)", vocab: "chef: đầu bếp, delicious: ngon", model: "Đầu bếp đã nấu một bữa ăn ngon.", keys: ["đầu bếp", "nấu", "bữa ăn", "ngon"] },
+{ id: 4, topic: "daily", tier: "2", label: "[Đời sống] Câu đơn mở rộng S", en: "Hardworking first-year students at the university read English books.", s: "Hardworking first-year students at the university (Những sinh viên năm nhất chăm chỉ ở trường đại học)", v: "read (đọc)", adv: "English books", vocab: "hardworking: chăm chỉ, first-year student: sinh viên năm nhất", model: "Những sinh viên năm nhất chăm chỉ ở trường đại học đọc sách tiếng Anh.", keys: ["sinh viên", "năm nhất", "chăm chỉ", "đại học", "đọc", "sách"] },
+{ id: 5, topic: "daily", tier: "2", label: "[Đời sống] Câu đơn mở rộng V", en: "The doctor always attentively listens to and checks the health of patients.", s: "The doctor", v: "always attentively listens to and checks (luôn tận tình lắng nghe và kiểm tra)", adv: "the health of patients (sức khỏe của bệnh nhân)", vocab: "attentively: tận tình/chăm chú, health: sức khỏe", model: "Bác sĩ luôn tận tình lắng nghe và kiểm tra sức khỏe cho bệnh nhân.", keys: ["bác sĩ", "luôn", "lắng nghe", "kiểm tra", "sức khỏe", "bệnh nhân"] },
+{ id: 6, topic: "daily", tier: "2", label: "[Đời sống] Câu đơn mở rộng Adv", en: "Students read English books attentively in the quiet library every morning.", s: "Students", v: "read English books", adv: "attentively (chăm chú) + in the quiet library (trong thư viện yên tĩnh) + every morning (mỗi sáng)", vocab: "quiet library: thư viện yên tĩnh, every morning: mỗi buổi sáng", model: "Sinh viên đọc sách tiếng Anh chăm chú trong thư viện yên tĩnh vào mỗi buổi sáng.", keys: ["sinh viên", "đọc", "sách", "thư viện", "yên tĩnh", "sáng"] },
+{ id: 7, topic: "daily", tier: "3", label: "[Đời sống] Câu kép 1 (so)", en: "It started raining, so we stayed indoors.", s: "It / we", v: "started raining / stayed indoors", adv: "so (vì vậy)", vocab: "start raining: bắt đầu mưa, stay indoors: ở trong nhà", model: "Trời bắt đầu mưa, vì vậy chúng tôi ở trong nhà.", keys: ["trời", "mưa", "vì vậy", "nên", "chúng tôi", "trong nhà"] },
+{ id: 8, topic: "daily", tier: "3", label: "[Đời sống] Câu kép 2 (and)", en: "Mom cooks dinner, and Dad washes the dishes.", s: "Mom / Dad", v: "cooks dinner / washes the dishes", adv: "and (và)", vocab: "cook dinner: nấu bữa tối, wash the dishes: rửa bát đĩa", model: "Mẹ nấu bữa tối, và bố rửa bát đĩa.", keys: ["mẹ", "nấu", "tối", "và", "bố", "rửa", "bát"] },
+{ id: 9, topic: "daily", tier: "3", label: "[Đời sống] Câu kép 3 (but)", en: "The movie was very long, but the audience still stayed.", s: "The movie / the audience", v: "was very long / still stayed", adv: "but (nhưng)", vocab: "movie: bộ phim, audience: khán giả", model: "Bộ phim rất dài, nhưng khán giả vẫn ở lại.", keys: ["phim", "dài", "nhưng", "khán giả", "vẫn", "ở lại"] },
+{ id: 10, topic: "daily", tier: "4", label: "[Đời sống] Câu kép mở rộng S", en: "Heavy dark clouds covered the sky, so all the tourists on the beach quickly returned to the hotel.", s: "Heavy dark clouds / all the tourists on the beach", v: "covered / quickly returned", adv: "the sky / to the hotel", vocab: "heavy dark clouds: mây đen nặng trĩu, tourist: du khách", model: "Những đám mây đen nặng trĩu bao phủ bầu trời, vì vậy toàn bộ du khách trên bãi biển nhanh chóng trở về khách sạn.", keys: ["mây đen", "bầu trời", "du khách", "bãi biển", "trở về", "khách sạn"] },
+{ id: 11, topic: "daily", tier: "4", label: "[Đời sống] Câu kép mở rộng V", en: "The lecturer explained the grammar very clearly, and the students actively took notes on the lecture.", s: "The lecturer / the students", v: "explained very clearly / actively took notes", adv: "the grammar / on the lecture", vocab: "lecturer: giảng viên, take notes: ghi chép", model: "Giảng viên giải thích ngữ pháp rất rõ ràng, và sinh viên tích cực ghi chép bài giảng.", keys: ["giảng viên", "giải thích", "ngữ pháp", "rõ ràng", "sinh viên", "ghi chép"] },
+{ id: 12, topic: "daily", tier: "4", label: "[Đời sống] Câu kép mở rộng Adv", en: "Yesterday he worked hard at the office until late at night, but this morning he still woke up on time.", s: "He / he", v: "worked hard / still woke up", adv: "Yesterday + at the office + until late at night / this morning + on time", vocab: "until late at night: đến tận tối muộn, on time: đúng giờ", model: "Hôm qua anh ấy làm việc chăm chỉ tại văn phòng đến tận tối muộn, nhưng sáng nay anh ấy vẫn thức dậy đúng giờ.", keys: ["hôm qua", "làm việc", "chăm chỉ", "văn phòng", "nhưng", "sáng nay", "thức dậy", "đúng giờ"] },
+{ id: 13, topic: "daily", tier: "5", label: "[Đời sống] Câu phức 1 (because)", en: "We decided to postpone the outdoor picnic because the weather forecast predicted a thunderstorm.", s: "We / the weather forecast", v: "decided to postpone / predicted", adv: "because (vì)", vocab: "postpone: hoãn lại, outdoor picnic: dã ngoại ngoài trời, thunderstorm: giông bão", model: "Chúng tôi quyết định hoãn chuyến dã ngoại ngoài trời vì dự báo thời tiết báo sẽ có giông bão.", keys: ["quyết định", "hoãn", "dã ngoại", "vì", "dự báo thời tiết", "giông bão"] },
+{ id: 14, topic: "daily", tier: "5", label: "[Đời sống] Câu phức 2 (who)", en: "The tour guide who showed our group around the ancient town speaks English very fluently.", s: "The tour guide who showed our group around", v: "speaks English", adv: "very fluently (rất lưu loát)", vocab: "tour guide: hướng dẫn viên du lịch, ancient town: phố cổ, fluently: lưu loát", model: "Người hướng dẫn viên du lịch đã dẫn đoàn chúng tôi tham quan phố cổ nói tiếng Anh rất lưu loát.", keys: ["hướng dẫn viên", "đoàn", "tham quan", "phố cổ", "nói", "tiếng anh", "lưu loát"] },
+{ id: 15, topic: "daily", tier: "5", label: "[Đời sống] Câu phức 3 (If)", en: "If you book flight tickets two months in advance, you will save a lot of travel expenses.", s: "If you / you", v: "book flight tickets / will save", adv: "two months in advance (trước hai tháng)", vocab: "in advance: trước, save travel expenses: tiết kiệm chi phí đi lại", model: "Nếu bạn đặt vé máy bay trước hai tháng, bạn sẽ tiết kiệm được rất nhiều chi phí đi lại.", keys: ["nếu", "đặt", "vé máy bay", "trước", "hai tháng", "tiết kiệm", "chi phí"] },
+{ id: 16, topic: "daily", tier: "6", label: "[Đời sống] Đoạn văn 1: Góc học tập", en: "My small study corner by the window is always filled with natural light in the morning. Every day after work, I sit there to read specialized books and note down good ideas. Thanks to this quiet space, I focus better and remember knowledge longer.", s: "My small study corner / I", v: "is filled with / sit to read and note down / focus and remember", adv: "by the window / in the morning / every day after work", vocab: "study corner: góc học tập, natural light: ánh sáng tự nhiên, specialized books: sách chuyên ngành", model: "Góc học tập nhỏ bên cửa sổ của tôi luôn ngập tràn ánh sáng tự nhiên vào buổi sáng. Mỗi ngày sau giờ làm việc, tôi ngồi ở đó đọc sách chuyên ngành và ghi lại những ý tưởng hay. Nhờ không gian yên tĩnh này, tôi tập trung tốt hơn và nhớ kiến thức lâu hơn.", keys: ["góc học tập", "cửa sổ", "ánh sáng", "sáng", "đọc", "sách", "ý tưởng", "yên tĩnh", "tập trung", "nhớ"] },
+{ id: 17, topic: "daily", tier: "6", label: "[Đời sống] Đoạn văn 2: Thể dục buổi sáng", en: "Morning exercise brings many wonderful benefits for both physical and mental health. Just thirty minutes of jogging or outdoor yoga helps the body feel full of energy all day long. As a result, you will work more effectively and sleep better at night.", s: "Morning exercise / thirty minutes of jogging / you", v: "brings benefits / helps feel full of energy / work and sleep", adv: "for physical and mental health / all day long / at night", vocab: "physical and mental health: sức khỏe thể chất lẫn tinh thần, full of energy: tràn đầy năng lượng", model: "Tập thể dục buổi sáng mang lại nhiều lợi ích tuyệt vời cho cả sức khỏe thể chất lẫn tinh thần. Chỉ cần ba mươi phút chạy bộ hoặc tập yoga ngoài trời giúp cơ thể tràn đầy năng lượng suốt cả ngày. Nhờ đó, bạn sẽ làm việc hiệu quả hơn và ngủ ngon hơn vào ban đêm.", keys: ["tập thể dục", "buổi sáng", "lợi ích", "thể chất", "tinh thần", "chạy bộ", "năng lượng", "hiệu quả", "ngủ ngon"] },
+{ id: 18, topic: "daily", tier: "6", label: "[Đời sống] Đoạn văn 3: Ẩm thực đường phố", en: "When visiting Vietnam, international tourists are always impressed by the diversity of street food. From crispy banh mi in the morning to hot beef pho in the evening, every dish carries an unforgettable rich flavor. Moreover, the prices are very affordable and vendors always smile warmly.", s: "International tourists / every dish / prices / vendors", v: "are impressed by / carries flavor / are affordable / smile", adv: "when visiting Vietnam / in the morning / in the evening", vocab: "street food: ẩm thực đường phố, unforgettable rich flavor: hương vị đậm đà khó quên, affordable: phải chăng", model: "Khi đến thăm Việt Nam, du khách quốc tế luôn ấn tượng bởi sự đa dạng của ẩm thực đường phố. Từ bánh mì giòn rụm buổi sáng đến bát phở bò nóng hổi buổi tối, mỗi món ăn đều mang hương vị đậm đà khó quên. Hơn nữa, giá cả rất phải chăng và người bán hàng luôn mỉm cười thân thiện.", keys: ["việt nam", "du khách", "ấn tượng", "ẩm thực", "bánh mì", "phở", "hương vị", "giá cả", "phải chăng", "mỉm cười"] },
+// ================= CHỦ ĐỀ 2: GIAO TIẾP CÔNG SỞ (18 CÂU) =================
+{ id: 19, topic: "office", tier: "1", label: "[Công sở] Câu đơn 1 (Email)", en: "I attached the report.", s: "I (Tôi)", v: "attached (đã đính kèm)", adv: "the report (bản báo cáo)", vocab: "attach: đính kèm, report: báo cáo", model: "Tôi đã đính kèm bản báo cáo.", keys: ["tôi", "đính kèm", "báo cáo"] },
+{ id: 20, topic: "office", tier: "1", label: "[Công sở] Câu đơn 2 (Họp hành)", en: "The manager approved our proposal.", s: "The manager (Quản lý)", v: "approved (đã phê duyệt)", adv: "our proposal (đề xuất của chúng tôi)", vocab: "approve: phê duyệt, proposal: bản đề xuất", model: "Quản lý đã phê duyệt đề xuất của chúng tôi.", keys: ["quản lý", "phê duyệt", "duyệt", "đề xuất"] },
+{ id: 21, topic: "office", tier: "1", label: "[Công sở] Câu đơn 3 (Khách hàng)", en: "Our team serves international clients.", s: "Our team (Đội ngũ của chúng tôi)", v: "serves (phục vụ)", adv: "international clients (khách hàng quốc tế)", vocab: "serve: phục vụ, international client: khách hàng quốc tế", model: "Đội ngũ của chúng tôi phục vụ khách hàng quốc tế.", keys: ["đội", "nhóm", "phục vụ", "khách hàng", "quốc tế"] },
+{ id: 22, topic: "office", tier: "2", label: "[Công sở] Câu đơn mở rộng S", en: "The newly appointed marketing director reviewed the quarterly sales figures.", s: "The newly appointed marketing director (Giám đốc tiếp thị mới được bổ nhiệm)", v: "reviewed (đã xem xét)", adv: "the quarterly sales figures (số liệu doanh thu hàng quý)", vocab: "newly appointed: mới được bổ nhiệm, quarterly: hàng quý, sales figures: số liệu doanh số", model: "Giám đốc tiếp thị mới được bổ nhiệm đã xem xét số liệu doanh thu hàng quý.", keys: ["giám đốc", "tiếp thị", "marketing", "bổ nhiệm", "xem xét", "doanh thu", "doanh số", "quý"] },
+{ id: 23, topic: "office", tier: "2", label: "[Công sở] Câu đơn mở rộng V", en: "Our customer support staff always promptly responds to and resolves client complaints.", s: "Our customer support staff (Nhân viên hỗ trợ khách hàng của chúng tôi)", v: "always promptly responds to and resolves (luôn nhanh chóng phản hồi và giải quyết)", adv: "client complaints (các khiếu nại của khách hàng)", vocab: "promptly: nhanh chóng/kịp thời, resolve: giải quyết, complaint: khiếu nại", model: "Nhân viên hỗ trợ khách hàng của chúng tôi luôn nhanh chóng phản hồi và giải quyết các khiếu nại của khách hàng.", keys: ["nhân viên", "hỗ trợ", "khách hàng", "nhanh chóng", "phản hồi", "giải quyết", "khiếu nại"] },
+{ id: 24, topic: "office", tier: "2", label: "[Công sở] Câu đơn mở rộng Adv", en: "The project team holds a brief meeting in the main conference room every Monday morning.", s: "The project team (Nhóm dự án)", v: "holds a brief meeting (tổ chức một cuộc họp ngắn)", adv: "in the main conference room (tại phòng họp chính) + every Monday morning (vào mỗi sáng thứ Hai)", vocab: "brief meeting: cuộc họp ngắn, conference room: phòng họp", model: "Nhóm dự án tổ chức một cuộc họp ngắn tại phòng họp chính vào mỗi sáng thứ Hai.", keys: ["nhóm", "dự án", "họp", "ngắn", "phòng họp", "sáng", "thứ hai"] },
+{ id: 25, topic: "office", tier: "3", label: "[Công sở] Câu kép 1 (so)", en: "The deadline is tomorrow, so we must finish the presentation today.", s: "The deadline / we", v: "is tomorrow / must finish", adv: "so (vì vậy), today (hôm nay)", vocab: "deadline: hạn chót, presentation: bài thuyết trình", model: "Hạn chót là ngày mai, vì vậy hôm nay chúng ta phải hoàn thành bài thuyết trình.", keys: ["hạn chót", "deadline", "ngày mai", "vì vậy", "hoàn thành", "thuyết trình", "hôm nay"] },
+{ id: 26, topic: "office", tier: "3", label: "[Công sở] Câu kép 2 (and)", en: "Sarah booked the flight tickets, and John reserved the hotel rooms.", s: "Sarah / John", v: "booked / reserved", adv: "and (và)", vocab: "book flight tickets: đặt vé máy bay, reserve: đặt trước", model: "Sarah đã đặt vé máy bay, và John đã đặt trước phòng khách sạn.", keys: ["đặt", "vé máy bay", "và", "phòng", "khách sạn"] },
+{ id: 27, topic: "office", tier: "3", label: "[Công sở] Câu kép 3 (but)", en: "The new software is expensive, but it saves us hours of manual work.", s: "The new software / it", v: "is expensive / saves", adv: "but (nhưng), hours of manual work (hàng giờ làm việc thủ công)", vocab: "software: phần mềm, manual work: công việc thủ công", model: "Phần mềm mới rất đắt tiền, nhưng nó giúp chúng ta tiết kiệm hàng giờ làm việc thủ công.", keys: ["phần mềm", "đắt", "nhưng", "tiết kiệm", "giờ", "thủ công"] },
+{ id: 28, topic: "office", tier: "4", label: "[Công sở] Câu kép mở rộng S", en: "Several key partners from Japan visited our headquarters, so the board of directors organized a formal welcome dinner.", s: "Several key partners from Japan / the board of directors", v: "visited / organized", adv: "our headquarters / a formal welcome dinner", vocab: "key partner: đối tác chủ chốt, headquarters: trụ sở chính, board of directors: ban giám đốc", model: "Một vài đối tác chủ chốt từ Nhật Bản đã đến thăm trụ sở chính của chúng tôi, vì vậy ban giám đốc đã tổ chức một bữa tối chào mừng trang trọng.", keys: ["đối tác", "nhật bản", "trụ sở", "ban giám đốc", "tổ chức", "bữa tối", "chào mừng"] },
+{ id: 29, topic: "office", tier: "4", label: "[Công sở] Câu kép mở rộng V", en: "The HR department carefully screened all job applications, and the department heads interviewed the top candidates.", s: "The HR department / the department heads", v: "carefully screened / interviewed", adv: "all job applications / the top candidates", vocab: "HR department: phòng Nhân sự, screen: sàng lọc, candidate: ứng viên", model: "Phòng Nhân sự đã cẩn thận sàng lọc tất cả hồ sơ xin việc, và các trưởng bộ phận đã phỏng vấn những ứng viên xuất sắc nhất.", keys: ["nhân sự", "sàng lọc", "hồ sơ", "trưởng bộ phận", "phỏng vấn", "ứng viên"] },
+{ id: 30, topic: "office", tier: "4", label: "[Công sở] Câu kép mở rộng Adv", en: "Yesterday the server crashed suddenly during peak hours, but the IT team quickly fixed the issue before noon.", s: "The server / the IT team", v: "crashed / quickly fixed", adv: "Yesterday + during peak hours / before noon", vocab: "server: máy chủ, crash: gặp sự cố/sập, peak hours: giờ cao điểm", model: "Hôm qua máy chủ bất ngờ gặp sự cố trong giờ cao điểm, nhưng đội ngũ IT đã nhanh chóng khắc phục vấn đề trước buổi trưa.", keys: ["hôm qua", "máy chủ", "sự cố", "giờ cao điểm", "nhưng", "it", "khắc phục", "sửa", "trước trưa"] },
+{ id: 31, topic: "office", tier: "5", label: "[Công sở] Câu phức 1 (because)", en: "We decided to reschedule the online meeting because several participants were experiencing connection issues.", s: "We / several participants", v: "decided to reschedule / were experiencing", adv: "because (vì)", vocab: "reschedule: dời lịch, participant: người tham dự, connection issues: sự cố kết nối", model: "Chúng tôi quyết định dời lịch cuộc họp trực tuyến vì một số người tham dự đang gặp sự cố kết nối.", keys: ["quyết định", "dời lịch", "đổi lịch", "họp", "trực tuyến", "vì", "người tham dự", "kết nối"] },
+{ id: 32, topic: "office", tier: "5", label: "[Công sở] Câu phức 2 (who)", en: "The senior accountant who handles our tax documents is currently on maternity leave.", s: "The senior accountant who handles our tax documents", v: "is currently", adv: "on maternity leave (đang nghỉ thai sản)", vocab: "senior accountant: kế toán cấp cao, tax documents: hồ sơ thuế, maternity leave: nghỉ thai sản", model: "Kế toán cấp cao phụ trách hồ sơ thuế của chúng tôi hiện đang nghỉ thai sản.", keys: ["kế toán", "phụ trách", "xử lý", "thuế", "hiện", "nghỉ thai sản"] },
+{ id: 33, topic: "office", tier: "5", label: "[Công sở] Câu phức 3 (If)", en: "If you need any further clarification regarding the contract terms, please feel free to contact me directly.", s: "If you / you", v: "need / please feel free to contact", adv: "regarding the contract terms / directly", vocab: "clarification: sự làm rõ, contract terms: điều khoản hợp đồng, directly: trực tiếp", model: "Nếu bạn cần làm rõ thêm bất kỳ điều gì liên quan đến các điều khoản hợp đồng, xin vui lòng liên hệ trực tiếp với tôi.", keys: ["nếu", "cần", "làm rõ", "điều khoản", "hợp đồng", "vui lòng", "liên hệ", "trực tiếp"] },
+{ id: 34, topic: "office", tier: "6", label: "[Công sở] Đoạn văn 1: Tiến độ dự án", en: "Our development team has completed eighty percent of the mobile app features ahead of schedule. Currently, we are conducting final quality tests to fix minor bugs before the official launch. If everything goes smoothly, we will deliver the final product to the client next Friday.", s: "Our development team / we / everything", v: "has completed / are conducting / will deliver", adv: "ahead of schedule / before the official launch / next Friday", vocab: "ahead of schedule: trước tiến độ, quality test: kiểm thử chất lượng, minor bugs: lỗi nhỏ", model: "Đội ngũ phát triển của chúng tôi đã hoàn thành 80% tính năng của ứng dụng di động trước tiến độ. Hiện tại, chúng tôi đang tiến hành kiểm thử chất lượng lần cuối để sửa các lỗi nhỏ trước ngày ra mắt chính thức. Nếu mọi việc diễn ra suôn sẻ, chúng tôi sẽ bàn giao sản phẩm hoàn chỉnh cho khách hàng vào thứ Sáu tuần tới.", keys: ["phát triển", "hoàn thành", "80%", "ứng dụng", "trước tiến độ", "kiểm thử", "lỗi", "ra mắt", "bàn giao", "khách hàng", "thứ sáu"] },
+{ id: 35, topic: "office", tier: "6", label: "[Công sở] Đoạn văn 2: Giao tiếp Email", en: "Thank you for sending us the detailed quotation for the office equipment order. After reviewing your price list, we would like to request a five percent discount for bulk purchases. Please let us know if you can accept this offer so we can proceed with the payment.", s: "You / we", v: "sending / would like to request / can accept / can proceed", adv: "for the office equipment order / for bulk purchases", vocab: "quotation: bảng báo giá, bulk purchase: mua số lượng lớn, proceed with: tiến hành", model: "Cảm ơn bạn đã gửi cho chúng tôi bảng báo giá chi tiết cho đơn hàng thiết bị văn phòng. Sau khi xem xét bảng giá của bạn, chúng tôi muốn đề nghị mức chiết khấu 5% cho đơn hàng mua số lượng lớn. Vui lòng cho chúng tôi biết nếu bạn có thể chấp nhận đề nghị này để chúng tôi tiến hành thanh toán.", keys: ["cảm ơn", "báo giá", "thiết bị văn phòng", "bảng giá", "chiết khấu", "giảm giá", "số lượng lớn", "chấp nhận", "thanh toán"] },
+{ id: 36, topic: "office", tier: "6", label: "[Công sở] Đoạn văn 3: Làm việc nhóm", en: "Effective communication plays a vital role in building a productive and harmonious workplace. When colleagues openly share ideas and listen respectfully, conflicts are resolved much faster. As a result, the entire department can achieve common goals more easily.", s: "Effective communication / colleagues / conflicts / the entire department", v: "plays a vital role / share and listen / are resolved / can achieve", adv: "in building a productive workplace / openly and respectfully / much faster", vocab: "harmonious workplace: môi trường làm việc hòa hợp, conflict: xung đột, common goals: mục tiêu chung", model: "Giao tiếp hiệu quả đóng vai trò thiết yếu trong việc xây dựng một môi trường làm việc năng suất và hòa hợp. Khi đồng nghiệp cởi mở chia sẻ ý tưởng và lắng nghe một cách tôn trọng, các xung đột sẽ được giải quyết nhanh hơn nhiều. Nhờ đó, toàn bộ phòng ban có thể đạt được các mục tiêu chung dễ dàng hơn.", keys: ["giao tiếp", "hiệu quả", "vai trò", "môi trường làm việc", "đồng nghiệp", "chia sẻ", "lắng nghe", "xung đột", "giải quyết", "mục tiêu chung"] },
+// ================= BỔ SUNG CHỦ ĐỀ 1: ĐỜI SỐNG HẰNG NGÀY (18 CÂU MỚI) =================
+{ id: 37, topic: "daily", tier: "1", label: "[Đời sống] Câu đơn 4", en: "Children love ice cream.", s: "Children (Trẻ em)", v: "love (thích/yêu thích)", adv: "ice cream (kem)", vocab: "children: trẻ em, ice cream: kem", model: "Trẻ em thích ăn kem.", keys: ["trẻ em", "thích", "yêu", "kem"] },
+{ id: 38, topic: "daily", tier: "1", label: "[Đời sống] Câu đơn 5", en: "Birds build nests.", s: "Birds (Những chú chim)", v: "build (xây)", adv: "nests (tổ)", vocab: "bird: chim, build: xây dựng, nest: tổ chim", model: "Những chú chim xây tổ.", keys: ["chim", "xây", "làm", "tổ"] },
+{ id: 39, topic: "daily", tier: "1", label: "[Đời sống] Câu đơn 6", en: "She watered the flowers.", s: "She (Cô ấy)", v: "watered (đã tưới)", adv: "the flowers (những bông hoa)", vocab: "water: tưới nước, flower: hoa", model: "Cô ấy đã tưới hoa.", keys: ["cô ấy", "tưới", "hoa"] },
+{ id: 40, topic: "daily", tier: "2", label: "[Đời sống] Câu đơn mở rộng S (2)", en: "The friendly elderly neighbor next door always helps my family.", s: "The friendly elderly neighbor next door (Người hàng xóm lớn tuổi thân thiện bên cạnh nhà)", v: "always helps (luôn giúp đỡ)", adv: "my family (gia đình tôi)", vocab: "elderly: lớn tuổi, neighbor: hàng xóm, next door: bên cạnh", model: "Người hàng xóm lớn tuổi thân thiện bên cạnh nhà luôn giúp đỡ gia đình tôi.", keys: ["hàng xóm", "lớn tuổi", "thân thiện", "giúp đỡ", "gia đình"] },
+{ id: 41, topic: "daily", tier: "2", label: "[Đời sống] Câu đơn mở rộng V (2)", en: "The young artist patiently paints and decorates ceramic vases.", s: "The young artist (Người nghệ sĩ trẻ)", v: "patiently paints and decorates (kiên nhẫn vẽ và trang trí)", adv: "ceramic vases (những chiếc bình gốm)", vocab: "patiently: kiên nhẫn, decorate: trang trí, ceramic vase: bình gốm", model: "Người nghệ sĩ trẻ kiên nhẫn vẽ và trang trí những chiếc bình gốm.", keys: ["nghệ sĩ", "trẻ", "kiên nhẫn", "vẽ", "trang trí", "bình gốm"] },
+{ id: 42, topic: "daily", tier: "2", label: "[Đời sống] Câu đơn mở rộng Adv (2)", en: "My grandparents walk slowly around the peaceful lake every evening.", s: "My grandparents (Ông bà của tôi)", v: "walk (đi bộ)", adv: "slowly (chậm rãi) + around the peaceful lake (quanh hồ nước yên bình) + every evening (mỗi tối)", vocab: "peaceful: yên bình, every evening: mỗi buổi tối", model: "Ông bà của tôi đi bộ chậm rãi quanh hồ nước yên bình vào mỗi buổi tối.", keys: ["ông bà", "đi bộ", "chậm", "quanh", "hồ", "yên bình", "tối"] },
+{ id: 43, topic: "daily", tier: "3", label: "[Đời sống] Câu kép 4 (so)", en: "I forgot my umbrella, so I got wet.", s: "I / I", v: "forgot / got wet", adv: "so (vì vậy)", vocab: "forget: quên, umbrella: cái ô/dù, get wet: bị ướt", model: "Tôi quên mang ô, vì vậy tôi đã bị ướt.", keys: ["tôi", "quên", "ô", "dù", "vì vậy", "nên", "ướt"] },
+{ id: 44, topic: "daily", tier: "3", label: "[Đời sống] Câu kép 5 (and)", en: "He plays the guitar, and his sister sings.", s: "He / his sister", v: "plays the guitar / sings", adv: "and (và)", vocab: "play the guitar: chơi đàn ghi-ta, sing: hát", model: "Anh ấy chơi đàn ghi-ta, và em gái anh ấy hát.", keys: ["anh ấy", "chơi", "ghi-ta", "guitar", "và", "em gái", "chị gái", "hát"] },
+{ id: 45, topic: "daily", tier: "3", label: "[Đời sống] Câu kép 6 (but)", en: "The coffee was bitter, but he drank it.", s: "The coffee / he", v: "was bitter / drank it", adv: "but (nhưng)", vocab: "bitter: đắng, drink: uống", model: "Cà phê rất đắng, nhưng anh ấy vẫn uống hết.", keys: ["cà phê", "đắng", "nhưng", "anh ấy", "uống"] },
+{ id: 46, topic: "daily", tier: "4", label: "[Đời sống] Câu kép mở rộng S (2)", en: "A sudden power outage darkened the entire neighborhood, so local residents lit candles in their houses.", s: "A sudden power outage / local residents", v: "darkened / lit candles", adv: "the entire neighborhood / in their houses", vocab: "power outage: mất điện, resident: cư dân, light candles: thắp nến", model: "Sự cố mất điện đột ngột làm tối sầm cả khu phố, vì vậy người dân địa phương đã thắp nến trong nhà.", keys: ["mất điện", "đột ngột", "khu phố", "người dân", "cư dân", "thắp nến", "nhà"] },
+{ id: 47, topic: "daily", tier: "4", label: "[Đời sống] Câu kép mở rộng V (2)", en: "The experienced mechanic carefully inspected the engine, and the car owner waited patiently in the lounge.", s: "The experienced mechanic / the car owner", v: "carefully inspected / waited patiently", adv: "the engine / in the lounge", vocab: "mechanic: thợ sửa xe, inspect: kiểm tra, lounge: phòng chờ", model: "Người thợ sửa xe giàu kinh nghiệm đã kiểm tra động cơ cẩn thận, và chủ xe kiên nhẫn chờ đợi trong phòng chờ.", keys: ["thợ", "kinh nghiệm", "kiểm tra", "động cơ", "chủ xe", "chờ", "phòng chờ"] },
+{ id: 48, topic: "daily", tier: "4", label: "[Đời sống] Câu kép mở rộng Adv (2)", en: "Last weekend we went camping in the national forest, and we took many beautiful photos at sunrise.", s: "We / we", v: "went camping / took photos", adv: "Last weekend + in the national forest / at sunrise", vocab: "go camping: đi cắm trại, national forest: rừng quốc gia, sunrise: bình minh", model: "Cuối tuần trước chúng tôi đã đi cắm trại ở rừng quốc gia, và chúng tôi đã chụp nhiều bức ảnh đẹp lúc bình minh.", keys: ["cuối tuần", "cắm trại", "rừng", "quốc gia", "chụp", "ảnh", "bình minh"] },
+{ id: 49, topic: "daily", tier: "5", label: "[Đời sống] Câu phức 4 (although)", en: "Although the traffic was terrible during rush hour, she arrived at the airport on time.", s: "The traffic / she", v: "was terrible / arrived", adv: "Although (Mặc dù), during rush hour (trong giờ cao điểm)", vocab: "traffic: giao thông, rush hour: giờ cao điểm, airport: sân bay", model: "Mặc dù giao thông rất tệ trong giờ cao điểm, cô ấy vẫn đến sân bay đúng giờ.", keys: ["mặc dù", "giao thông", "kẹt xe", "giờ cao điểm", "cô ấy", "đến", "sân bay", "đúng giờ"] },
+{ id: 50, topic: "daily", tier: "5", label: "[Đời sống] Câu phức 5 (which)", en: "The wooden table which my grandfather made thirty years ago is still very sturdy.", s: "The wooden table which my grandfather made", v: "is still", adv: "very sturdy (rất chắc chắn)", vocab: "wooden table: bàn gỗ, sturdy: chắc chắn/bền bỉ", model: "Chiếc bàn gỗ mà ông nội tôi đã đóng cách đây ba mươi năm vẫn còn rất chắc chắn.", keys: ["bàn gỗ", "ông", "làm", "đóng", "ba mươi năm", "vẫn", "chắc chắn"] },
+{ id: 51, topic: "daily", tier: "5", label: "[Đời sống] Câu phức 6 (when)", en: "When you travel to a foreign country, you should learn a few basic local phrases.", s: "You / you", v: "travel / should learn", adv: "When (Khi), to a foreign country (đến một đất nước xa lạ)", vocab: "foreign country: nước ngoài, basic local phrases: cụm từ địa phương cơ bản", model: "Khi bạn đi du lịch đến một đất nước khác, bạn nên học một vài câu giao tiếp địa phương cơ bản.", keys: ["khi", "du lịch", "nước ngoài", "nên", "học", "cơ bản", "địa phương"] },
+{ id: 52, topic: "daily", tier: "6", label: "[Đời sống] Đoạn văn 4: Trồng cây xanh", en: "Planting trees around the house makes our living space fresher and cooler. Every weekend, my father and I spend an hour watering the plants and trimming dry branches. Watching the green leaves grow every day helps us feel relaxed after stressful hours.", s: "Planting trees / my father and I / watching the green leaves", v: "makes fresher / spend watering and trimming / helps feel relaxed", adv: "around the house / every weekend / after stressful hours", vocab: "living space: không gian sống, trim: cắt tỉa, branch: cành cây, relaxed: thư giãn", model: "Trồng cây xanh quanh nhà giúp không gian sống của chúng tôi trong lành và mát mẻ hơn. Mỗi cuối tuần, bố tôi và tôi dành một giờ để tưới cây và tỉa cành khô. Ngắm nhìn những chiếc lá xanh lớn lên mỗi ngày giúp chúng tôi cảm thấy thư giãn sau những giờ làm việc căng thẳng.", keys: ["trồng cây", "quanh nhà", "không gian", "trong lành", "mát mẻ", "cuối tuần", "tưới cây", "tỉa", "thư giãn", "căng thẳng"] },
+{ id: 53, topic: "daily", tier: "6", label: "[Đời sống] Đoạn văn 5: Thói quen đọc sách", en: "Reading books before going to bed is a wonderful habit that improves sleep quality. Instead of looking at phone screens, spending twenty minutes with a good novel calms the mind. Over time, this simple routine also expands your vocabulary and imagination.", s: "Reading books / spending twenty minutes / this simple routine", v: "is a habit / calms the mind / expands vocabulary", adv: "before going to bed / instead of phone screens / over time", vocab: "sleep quality: chất lượng giấc ngủ, novel: tiểu thuyết, calm the mind: làm dịu tâm trí, imagination: trí tưởng tượng", model: "Đọc sách trước khi đi ngủ là một thói quen tuyệt vời giúp cải thiện chất lượng giấc ngủ. Thay vì nhìn vào màn hình điện thoại, việc dành hai mươi phút cho một cuốn tiểu thuyết hay sẽ giúp tâm trí thư thái. Theo thời gian, thói quen đơn giản này còn mở rộng vốn từ vựng và trí tưởng tượng của bạn.", keys: ["đọc sách", "đi ngủ", "thói quen", "giấc ngủ", "điện thoại", "tiểu thuyết", "tâm trí", "từ vựng", "trí tưởng tượng"] },
+{ id: 54, topic: "daily", tier: "6", label: "[Đời sống] Đoạn văn 6: Nấu ăn tại nhà", en: "Cooking meals at home is not only healthier but also much cheaper than eating out. When you prepare your own food, you can easily control the amount of oil and spices. Furthermore, gathering around the dining table strengthens the bond among family members.", s: "Cooking meals / you / gathering around the dining table", v: "is healthier and cheaper / can control / strengthens the bond", adv: "at home / around the dining table", vocab: "eat out: ăn ngoài hàng, spice: gia vị, strengthen the bond: gắn kết tình cảm", model: "Nấu ăn tại nhà không chỉ tốt cho sức khỏe hơn mà còn rẻ hơn nhiều so với đi ăn ngoài. Khi tự chuẩn bị đồ ăn, bạn có thể dễ dàng kiểm soát lượng dầu mỡ và gia vị. Hơn nữa, việc quây quần bên bàn ăn còn giúp gắn kết tình cảm giữa các thành viên trong gia đình.", keys: ["nấu ăn", "tại nhà", "sức khỏe", "rẻ", "ăn ngoài", "kiểm soát", "dầu", "gia vị", "bàn ăn", "gắn kết", "gia đình"] },
+// ================= BỔ SUNG CHỦ ĐỀ 2: GIAO TIẾP CÔNG SỞ (18 CÂU MỚI) =================
+{ id: 55, topic: "office", tier: "1", label: "[Công sở] Câu đơn 4 (Nhân sự)", en: "We hired two designers.", s: "We (Chúng tôi)", v: "hired (đã tuyển dụng)", adv: "two designers (hai nhà thiết kế)", vocab: "hire: tuyển dụng, designer: nhà thiết kế", model: "Chúng tôi đã tuyển dụng hai nhà thiết kế.", keys: ["chúng tôi", "tuyển", "hai", "thiết kế"] },
+{ id: 56, topic: "office", tier: "1", label: "[Công sở] Câu đơn 5 (Tài chính)", en: "The company increased salaries.", s: "The company (Công ty)", v: "increased (đã tăng)", adv: "salaries (mức lương)", vocab: "increase: tăng lên, salary: tiền lương", model: "Công ty đã tăng lương.", keys: ["công ty", "tăng", "lương"] },
+{ id: 57, topic: "office", tier: "1", label: "[Công sở] Câu đơn 6 (Hợp đồng)", en: "Both parties signed the agreement.", s: "Both parties (Cả hai bên)", v: "signed (đã ký)", adv: "the agreement (bản thỏa thuận)", vocab: "both parties: cả hai bên, sign: ký kết, agreement: thỏa thuận/hợp đồng", model: "Cả hai bên đã ký kết bản thỏa thuận.", keys: ["hai bên", "ký", "thỏa thuận", "hợp đồng"] },
+{ id: 58, topic: "office", tier: "2", label: "[Công sở] Câu đơn mở rộng S (2)", en: "The experienced financial analyst presented the annual budget plan.", s: "The experienced financial analyst (Chuyên viên phân tích tài chính giàu kinh nghiệm)", v: "presented (đã trình bày)", adv: "the annual budget plan (kế hoạch ngân sách thường niên)", vocab: "financial analyst: chuyên viên phân tích tài chính, annual budget: ngân sách hàng năm", model: "Chuyên viên phân tích tài chính giàu kinh nghiệm đã trình bày kế hoạch ngân sách thường niên.", keys: ["chuyên viên", "tài chính", "kinh nghiệm", "trình bày", "kế hoạch", "ngân sách"] },
+{ id: 59, topic: "office", tier: "2", label: "[Công sở] Câu đơn mở rộng V (2)", en: "The logistics department efficiently tracks and delivers international shipments.", s: "The logistics department (Bộ phận hậu cần)", v: "efficiently tracks and delivers (theo dõi và giao nhận một cách hiệu quả)", adv: "international shipments (các lô hàng quốc tế)", vocab: "logistics: hậu cần/vận tải, track: theo dõi, shipment: lô hàng", model: "Bộ phận hậu cần theo dõi và giao nhận các lô hàng quốc tế một cách hiệu quả.", keys: ["bộ phận", "hậu cần", "theo dõi", "giao", "hiệu quả", "lô hàng", "quốc tế"] },
+{ id: 60, topic: "office", tier: "2", label: "[Công sở] Câu đơn mở rộng Adv (2)", en: "All new employees must attend an orientation workshop in the training center next Tuesday.", s: "All new employees (Tất cả nhân viên mới)", v: "must attend (phải tham dự)", adv: "an orientation workshop + in the training center + next Tuesday", vocab: "orientation workshop: hội thảo định hướng, training center: trung tâm đào tạo", model: "Tất cả nhân viên mới phải tham dự buổi hội thảo định hướng tại trung tâm đào tạo vào thứ Ba tuần tới.", keys: ["nhân viên mới", "tham dự", "hội thảo", "định hướng", "trung tâm đào tạo", "thứ ba"] },
+{ id: 61, topic: "office", tier: "3", label: "[Công sở] Câu kép 4 (so)", en: "The printer ran out of ink, so I called technical support.", s: "The printer / I", v: "ran out of ink / called", adv: "so (vì vậy)", vocab: "run out of: hết/cạn kiệt, ink: mực in, technical support: hỗ trợ kỹ thuật", model: "Máy in đã hết mực, vì vậy tôi đã gọi bộ phận hỗ trợ kỹ thuật.", keys: ["máy in", "hết mực", "vì vậy", "gọi", "hỗ trợ", "kỹ thuật"] },
+{ id: 62, topic: "office", tier: "3", label: "[Công sở] Câu kép 5 (and)", en: "David drafted the contract, and the legal team reviewed it.", s: "David / the legal team", v: "drafted / reviewed", adv: "and (và)", vocab: "draft: soạn thảo, legal team: đội ngũ pháp chế", model: "David đã soạn thảo hợp đồng, và đội ngũ pháp chế đã rà soát lại nó.", keys: ["soạn thảo", "hợp đồng", "và", "pháp chế", "pháp lý", "rà soát", "xem xét"] },
+{ id: 63, topic: "office", tier: "3", label: "[Công sở] Câu kép 6 (but)", en: "We offered a competitive price, but the client chose another supplier.", s: "We / the client", v: "offered / chose", adv: "but (nhưng)", vocab: "competitive price: mức giá cạnh tranh, supplier: nhà cung cấp", model: "Chúng tôi đã đưa ra mức giá cạnh tranh, nhưng khách hàng lại chọn nhà cung cấp khác.", keys: ["mức giá", "giá", "cạnh tranh", "nhưng", "khách hàng", "chọn", "nhà cung cấp"] },
+{ id: 64, topic: "office", tier: "4", label: "[Công sở] Câu kép mở rộng S (2)", en: "The global economic downturn reduced consumer demand, so our company adjusted its sales strategy.", s: "The global economic downturn / our company", v: "reduced / adjusted", adv: "consumer demand / its sales strategy", vocab: "economic downturn: suy thoái kinh tế, consumer demand: nhu cầu tiêu dùng, adjust: điều chỉnh", model: "Sự suy thoái kinh tế toàn cầu làm giảm nhu cầu tiêu dùng, vì vậy công ty chúng tôi đã điều chỉnh chiến lược bán hàng.", keys: ["suy thoái", "kinh tế", "giảm", "nhu cầu", "công ty", "điều chỉnh", "chiến lược", "bán hàng"] },
+{ id: 65, topic: "office", tier: "4", label: "[Công sở] Câu kép mở rộng V (2)", en: "The project manager clearly outlined the key milestones, and the engineers immediately started coding the system.", s: "The project manager / the engineers", v: "clearly outlined / immediately started coding", adv: "the key milestones / the system", vocab: "outline: phác thảo/nêu rõ, milestone: cột mốc quan trọng, engineer: kỹ sư", model: "Quản lý dự án đã nêu rõ các cột mốc quan trọng, và các kỹ sư lập tức bắt đầu lập trình hệ thống.", keys: ["quản lý dự án", "nêu rõ", "cột mốc", "kỹ sư", "bắt đầu", "lập trình", "hệ thống"] },
+{ id: 66, topic: "office", tier: "4", label: "[Công sở] Câu kép mở rộng Adv (2)", en: "Last month our branch exceeded the revenue target by fifteen percent, so the CEO rewarded everyone with a bonus.", s: "Our branch / the CEO", v: "exceeded / rewarded", adv: "Last month + by fifteen percent / with a bonus", vocab: "branch: chi nhánh, exceed: vượt mức, revenue target: mục tiêu doanh thu, bonus: tiền thưởng", model: "Tháng trước chi nhánh của chúng tôi đã vượt mục tiêu doanh thu 15%, vì vậy Giám đốc điều hành đã thưởng cho mọi người một khoản tiền thưởng.", keys: ["tháng trước", "chi nhánh", "vượt", "doanh thu", "15%", "giám đốc", "ceo", "thưởng"] },
+{ id: 67, topic: "office", tier: "5", label: "[Công sở] Câu phức 4 (although)", en: "Although the new marketing campaign required a large budget, it attracted thousands of potential customers.", s: "The new marketing campaign / it", v: "required / attracted", adv: "Although (Mặc dù), thousands of potential customers (hàng ngàn khách hàng tiềm năng)", vocab: "campaign: chiến dịch, potential customer: khách hàng tiềm năng", model: "Mặc dù chiến dịch tiếp thị mới đòi hỏi ngân sách lớn, nhưng nó đã thu hút hàng ngàn khách hàng tiềm năng.", keys: ["mặc dù", "chiến dịch", "tiếp thị", "marketing", "ngân sách", "thu hút", "khách hàng", "tiềm năng"] },
+{ id: 68, topic: "office", tier: "5", label: "[Công sở] Câu phức 5 (which)", en: "The monthly financial report which you sent yesterday contains several calculation errors.", s: "The monthly financial report which you sent yesterday", v: "contains", adv: "several calculation errors (một vài lỗi tính toán)", vocab: "contain: chứa đựng, calculation error: lỗi tính toán", model: "Báo cáo tài chính hàng tháng mà bạn đã gửi hôm qua có chứa một vài lỗi tính toán.", keys: ["báo cáo", "tài chính", "gửi", "hôm qua", "chứa", "có", "lỗi", "tính toán"] },
+{ id: 69, topic: "office", tier: "5", label: "[Công sở] Câu phức 6 (unless)", en: "We cannot ship the goods to the warehouse unless we receive the advance payment before Friday.", s: "We / we", v: "cannot ship / receive", adv: "unless (trừ khi/nếu không), advance payment (khoản thanh toán tạm ứng)", vocab: "warehouse: nhà kho, unless: trừ khi, advance payment: thanh toán trước/tạm ứng", model: "Chúng tôi không thể giao hàng đến kho trừ khi chúng tôi nhận được khoản thanh toán tạm ứng trước thứ Sáu.", keys: ["không thể", "giao hàng", "kho", "trừ khi", "nhận", "thanh toán", "tạm ứng", "trước", "thứ sáu"] },
+{ id: 70, topic: "office", tier: "6", label: "[Công sở] Đoạn văn 4: Chăm sóc khách hàng", en: "Building long-term relationships with customers is essential for sustainable business growth. Whenever a client faces a problem, our support team listens patiently and offers practical solutions. Because of this dedication, ninety percent of our customers continue using our services.", s: "Building relationships / our support team / ninety percent of customers", v: "is essential / listens and offers / continue using", adv: "for sustainable growth / whenever a client faces a problem / because of this dedication", vocab: "sustainable: bền vững, practical solution: giải pháp thiết thực, dedication: sự tận tâm", model: "Xây dựng mối quan hệ lâu dài với khách hàng là điều thiết yếu cho sự phát triển kinh doanh bền vững. Bất cứ khi nào khách hàng gặp sự cố, đội ngũ hỗ trợ của chúng tôi đều kiên nhẫn lắng nghe và đưa ra các giải pháp thiết thực. Nhờ sự tận tâm này, 90% khách hàng vẫn tiếp tục sử dụng dịch vụ của chúng tôi.", keys: ["xây dựng", "mối quan hệ", "khách hàng", "bền vững", "sự cố", "hỗ trợ", "lắng nghe", "giải pháp", "tận tâm", "90%", "dịch vụ"] },
+{ id: 71, topic: "office", tier: "6", label: "[Công sở] Đoạn văn 5: Quản lý thời gian", en: "Setting clear priorities every morning helps office workers avoid feeling overwhelmed by heavy workloads. You should complete the most urgent tasks first before checking emails or attending minor meetings. By managing your time wisely, you can boost productivity and leave the office on time.", s: "Setting clear priorities / you / you", v: "helps avoid / should complete / can boost and leave", adv: "every morning / before checking emails / wisely / on time", vocab: "priority: sự ưu tiên, overwhelmed: quá tải/choáng ngợp, workload: khối lượng công việc, productivity: năng suất", model: "Thiết lập các ưu tiên rõ ràng vào mỗi buổi sáng giúp nhân viên văn phòng tránh cảm giác quá tải bởi khối lượng công việc lớn. Bạn nên hoàn thành những nhiệm vụ khẩn cấp nhất trước khi kiểm tra email hoặc tham dự các cuộc họp nhỏ. Bằng cách quản lý thời gian khôn ngoan, bạn có thể tăng năng suất và rời văn phòng đúng giờ.", keys: ["ưu tiên", "buổi sáng", "nhân viên", "quá tải", "khối lượng công việc", "hoàn thành", "khẩn cấp", "email", "quản lý thời gian", "năng suất", "đúng giờ"] },
+{ id: 72, topic: "office", tier: "6", label: "[Công sở] Đoạn văn 6: Đào tạo nhân sự", en: "Investing in employee training brings significant benefits to both the staff and the organization. Regular workshops help workers update their professional skills and adapt quickly to new technologies. Consequently, the company maintains a strong competitive advantage in the market.", s: "Investing in training / regular workshops / the company", v: "brings benefits / help update and adapt / maintains advantage", adv: "to both staff and organization / quickly to new technologies / in the market", vocab: "adapt: thích nghi, professional skills: kỹ năng chuyên môn, competitive advantage: lợi thế cạnh tranh", model: "Đầu tư vào đào tạo nhân viên mang lại lợi ích đáng kể cho cả nhân sự lẫn tổ chức. Các buổi hội thảo định kỳ giúp người lao động cập nhật kỹ năng chuyên môn và thích nghi nhanh với công nghệ mới. Nhờ đó, công ty duy trì được lợi thế cạnh tranh vững mạnh trên thị trường.", keys: ["đầu tư", "đào tạo", "nhân viên", "lợi ích", "hội thảo", "kỹ năng", "chuyên môn", "thích nghi", "công nghệ", "lợi thế cạnh tranh", "thị trường"] },
+// ================= CHỦ ĐỀ 3: DU LỊCH (12 CÂU) =================
+{ id: 73, topic: "travel", tier: "1", label: "[Du lịch] Câu đơn 1", en: "Passengers board the plane.", s: "Passengers (Hành khách)", v: "board (lên)", adv: "the plane (máy bay)", vocab: "passenger: hành khách, board: lên tàu/máy bay", model: "Hành khách lên máy bay.", keys: ["hành khách", "khách", "lên", "máy bay"] },
+{ id: 74, topic: "travel", tier: "1", label: "[Du lịch] Câu đơn 2", en: "We booked a beachfront room.", s: "We (Chúng tôi)", v: "booked (đã đặt)", adv: "a beachfront room (một phòng hướng biển)", vocab: "book: đặt trước, beachfront: hướng biển/sát biển", model: "Chúng tôi đã đặt một phòng hướng biển.", keys: ["chúng tôi", "đặt", "phòng", "biển"] },
+{ id: 75, topic: "travel", tier: "2", label: "[Du lịch] Câu đơn mở rộng S", en: "Tired international travelers from Europe waited at the baggage claim.", s: "Tired international travelers from Europe (Những du khách quốc tế mệt mỏi đến từ châu Âu)", v: "waited (đã chờ đợi)", adv: "at the baggage claim (tại khu vực nhận hành lý)", vocab: "traveler: du khách, baggage claim: băng chuyền nhận hành lý", model: "Những du khách quốc tế mệt mỏi đến từ châu Âu đã chờ đợi tại khu vực nhận hành lý.", keys: ["du khách", "quốc tế", "mệt mỏi", "châu âu", "chờ", "hành lý"] },
+{ id: 76, topic: "travel", tier: "2", label: "[Du lịch] Câu đơn mở rộng Adv", en: "The cruise ship sails smoothly across the emerald bay every afternoon.", s: "The cruise ship (Tàu du lịch)", v: "sails (di chuyển/lướt đi)", adv: "smoothly + across the emerald bay + every afternoon", vocab: "cruise ship: tàu du lịch, emerald bay: vịnh ngọc lục bảo", model: "Tàu du lịch lướt đi êm ái qua vịnh ngọc lục bảo vào mỗi buổi chiều.", keys: ["tàu", "du lịch", "êm ái", "qua", "vịnh", "buổi chiều"] },
+{ id: 77, topic: "travel", tier: "3", label: "[Du lịch] Câu kép 1 (so)", en: "Our flight was delayed, so we explored the duty-free shops.", s: "Our flight / we", v: "was delayed / explored", adv: "so (vì vậy)", vocab: "delay: hoãn chuyến, explore: khám phá, duty-free shop: cửa hàng miễn thuế", model: "Chuyến bay của chúng tôi bị hoãn, vì vậy chúng tôi đã khám phá các cửa hàng miễn thuế.", keys: ["chuyến bay", "hoãn", "vì vậy", "khám phá", "cửa hàng", "miễn thuế"] },
+{ id: 78, topic: "travel", tier: "3", label: "[Du lịch] Câu kép 2 (but)", en: "The mountain trail was steep, but the view was breathtaking.", s: "The mountain trail / the view", v: "was steep / was breathtaking", adv: "but (nhưng)", vocab: "trail: đường mòn, steep: dốc, breathtaking: đẹp ngoạn mục", model: "Đường mòn trên núi rất dốc, nhưng khung cảnh thì đẹp ngoạn mục.", keys: ["đường", "núi", "dốc", "nhưng", "khung cảnh", "cảnh", "ngoạn mục", "đẹp"] },
+{ id: 79, topic: "travel", tier: "4", label: "[Du lịch] Câu kép mở rộng S", en: "The friendly hotel receptionist checked our passports, and the bellboy quickly carried our heavy suitcases to the elevator.", s: "The friendly hotel receptionist / the bellboy", v: "checked / quickly carried", adv: "our passports / to the elevator", vocab: "receptionist: lễ tân, bellboy: nhân viên hành lý, suitcase: va li", model: "Nhân viên lễ tân khách sạn thân thiện đã kiểm tra hộ chiếu của chúng tôi, và nhân viên hành lý nhanh chóng mang những chiếc va li nặng ra thang máy.", keys: ["lễ tân", "khách sạn", "kiểm tra", "hộ chiếu", "nhân viên", "mang", "va li", "thang máy"] },
+{ id: 80, topic: "travel", tier: "4", label: "[Du lịch] Câu kép mở rộng Adv", en: "Yesterday we rented motorbikes near the central market, and we rode along the coastal road until sunset.", s: "We / we", v: "rented motorbikes / rode", adv: "Yesterday + near the central market / along the coastal road + until sunset", vocab: "rent: thuê, central market: chợ trung tâm, coastal road: đường ven biển, sunset: hoàng hôn", model: "Hôm qua chúng tôi đã thuê xe máy gần chợ trung tâm, và chạy dọc theo con đường ven biển cho đến lúc hoàng hôn.", keys: ["hôm qua", "thuê", "xe máy", "chợ", "dọc", "ven biển", "hoàng hôn"] },
+{ id: 81, topic: "travel", tier: "5", label: "[Du lịch] Câu phức 1 (because)", en: "Tourists must apply for a tourist visa in advance because border regulations are very strict.", s: "Tourists / border regulations", v: "must apply for / are very strict", adv: "because (vì), in advance (trước)", vocab: "apply for: nộp đơn xin, border regulation: quy định biên giới/nhập cảnh, strict: nghiêm ngặt", model: "Du khách phải nộp đơn xin thị thực du lịch trước vì các quy định nhập cảnh rất nghiêm ngặt.", keys: ["du khách", "xin", "thị thực", "visa", "trước", "vì", "quy định", "biên giới", "nhập cảnh", "nghiêm ngặt"] },
+{ id: 82, topic: "travel", tier: "5", label: "[Du lịch] Câu phức 2 (which)", en: "The historic temple which sits on top of the hill attracts thousands of visitors every year.", s: "The historic temple which sits on top of the hill", v: "attracts", adv: "thousands of visitors + every year", vocab: "historic temple: ngôi đền lịch sử, attract: thu hút", model: "Ngôi đền lịch sử nằm trên đỉnh đồi thu hút hàng ngàn du khách mỗi năm.", keys: ["đền", "chùa", "lịch sử", "đỉnh đồi", "thu hút", "du khách", "mỗi năm"] },
+{ id: 83, topic: "travel", tier: "6", label: "[Du lịch] Đoạn văn 1: Du lịch sinh thái", en: "Ecotourism is becoming increasingly popular among nature lovers around the world. Instead of staying in crowded resorts, travelers choose to explore national parks and stay in local homestays. This sustainable way of traveling helps protect wildlife and supports local communities.", s: "Ecotourism / travelers / this sustainable way", v: "is becoming popular / choose to explore and stay / helps protect and supports", adv: "among nature lovers / in national parks / local communities", vocab: "ecotourism: du lịch sinh thái, wildlife: động vật hoang dã, local community: cộng đồng địa phương", model: "Du lịch sinh thái đang ngày càng trở nên phổ biến đối với những người yêu thiên nhiên trên khắp thế giới. Thay vì ở trong các khu nghỉ dưỡng đông đúc, du khách chọn khám phá các vườn quốc gia và lưu trú tại nhà dân địa phương. Hình thức du lịch bền vững này giúp bảo vệ động vật hoang dã và hỗ trợ cộng đồng địa phương.", keys: ["du lịch sinh thái", "phổ biến", "thiên nhiên", "nghỉ dưỡng", "vườn quốc gia", "homestay", "nhà dân", "bền vững", "bảo vệ", "động vật", "cộng đồng"] },
+{ id: 84, topic: "travel", tier: "6", label: "[Du lịch] Đoạn văn 2: Chuẩn bị hành lý", en: "Packing light makes your journey much more comfortable and saves money on airline baggage fees. Before leaving home, you should make a checklist of essential items such as travel documents, chargers, and basic medicines. Rolling your clothes neatly also creates extra space in your suitcase.", s: "Packing light / you / rolling your clothes", v: "makes comfortable and saves / should make a checklist / creates extra space", adv: "on baggage fees / before leaving home / in your suitcase", vocab: "pack light: mang hành lý gọn nhẹ, baggage fee: phí hành lý, travel document: giấy tờ tùy thân/du lịch", model: "Mang hành lý gọn nhẹ giúp chuyến đi của bạn thoải mái hơn nhiều và tiết kiệm tiền phí hành lý máy bay. Trước khi rời khỏi nhà, bạn nên lập danh sách các vật dụng thiết yếu như giấy tờ du lịch, bộ sạc và thuốc cơ bản. Cuộn tròn quần áo gọn gàng cũng tạo thêm không gian trống trong va li của bạn.", keys: ["hành lý", "gọn nhẹ", "thoải mái", "tiết kiệm", "phí", "danh sách", "giấy tờ", "sạc", "thuốc", "cuộn", "quần áo", "va li"] },
+
+// ================= CHỦ ĐỀ 4: Y TẾ & SỨC KHỎE (12 CÂU) =================
+{ id: 85, topic: "health", tier: "1", label: "[Y tế] Câu đơn 1", en: "Nurses care for patients.", s: "Nurses (Các y tá)", v: "care for (chăm sóc)", adv: "patients (bệnh nhân)", vocab: "nurse: y tá/điều dưỡng, care for: chăm sóc", model: "Các y tá chăm sóc bệnh nhân.", keys: ["y tá", "điều dưỡng", "chăm sóc", "bệnh nhân"] },
+{ id: 86, topic: "health", tier: "1", label: "[Y tế] Câu đơn 2", en: "Vaccines prevent dangerous diseases.", s: "Vaccines (Vắc-xin)", v: "prevent (ngăn ngừa)", adv: "dangerous diseases (các căn bệnh nguy hiểm)", vocab: "vaccine: vắc-xin, prevent: ngăn ngừa, disease: bệnh tật", model: "Vắc-xin ngăn ngừa các căn bệnh nguy hiểm.", keys: ["vắc-xin", "vaccine", "ngăn ngừa", "phòng ngừa", "bệnh", "nguy hiểm"] },
+{ id: 87, topic: "health", tier: "2", label: "[Y tế] Câu đơn mở rộng S", en: "The experienced cardiologist at the central hospital performed the surgery.", s: "The experienced cardiologist at the central hospital (Bác sĩ tim mạch giàu kinh nghiệm tại bệnh viện trung ương)", v: "performed (đã thực hiện)", adv: "the surgery (ca phẫu thuật)", vocab: "cardiologist: bác sĩ tim mạch, perform: thực hiện, surgery: ca phẫu thuật", model: "Bác sĩ tim mạch giàu kinh nghiệm tại bệnh viện trung ương đã thực hiện ca phẫu thuật.", keys: ["bác sĩ", "tim mạch", "kinh nghiệm", "bệnh viện", "thực hiện", "phẫu thuật"] },
+{ id: 88, topic: "health", tier: "2", label: "[Y tế] Câu đơn mở rộng Adv", en: "Patients must take this prescribed antibiotic twice daily after meals.", s: "Patients (Bệnh nhân)", v: "must take (phải uống)", adv: "this prescribed antibiotic + twice daily + after meals", vocab: "prescribed: được kê đơn, antibiotic: thuốc kháng sinh, twice daily: hai lần mỗi ngày", model: "Bệnh nhân phải uống loại thuốc kháng sinh được kê đơn này hai lần mỗi ngày sau bữa ăn.", keys: ["bệnh nhân", "uống", "kháng sinh", "kê đơn", "hai lần", "ngày", "sau", "bữa ăn"] },
+{ id: 89, topic: "health", tier: "3", label: "[Y tế] Câu kép 1 (so)", en: "He had a high fever, so he went to the clinic.", s: "He / he", v: "had a high fever / went", adv: "so (vì vậy)", vocab: "high fever: sốt cao, clinic: phòng khám", model: "Anh ấy bị sốt cao, vì vậy anh ấy đã đến phòng khám.", keys: ["anh ấy", "sốt", "cao", "vì vậy", "đến", "phòng khám"] },
+{ id: 90, topic: "health", tier: "3", label: "[Y tế] Câu kép 2 (and)", en: "Drink plenty of water, and get enough sleep.", s: "(You) / (You)", v: "Drink / get", adv: "and (và), plenty of water (nhiều nước)", vocab: "plenty of: nhiều, enough sleep: ngủ đủ giấc", model: "Hãy uống nhiều nước và ngủ đủ giấc.", keys: ["uống", "nhiều", "nước", "và", "ngủ", "đủ giấc"] },
+{ id: 91, topic: "health", tier: "4", label: "[Y tế] Câu kép mở rộng S", en: "The lab technician quickly analyzed the blood samples, and the doctor explained the test results to the family.", s: "The lab technician / the doctor", v: "quickly analyzed / explained", adv: "the blood samples / to the family", vocab: "lab technician: kỹ thuật viên xét nghiệm, blood sample: mẫu máu, test results: kết quả xét nghiệm", model: "Kỹ thuật viên xét nghiệm đã nhanh chóng phân tích các mẫu máu, và bác sĩ đã giải thích kết quả xét nghiệm cho gia đình.", keys: ["kỹ thuật viên", "xét nghiệm", "phân tích", "mẫu máu", "bác sĩ", "giải thích", "kết quả", "gia đình"] },
+{ id: 92, topic: "health", tier: "4", label: "[Y tế] Câu kép mở rộng Adv", en: "Last night the ambulance arrived at the scene within five minutes, and paramedics immediately provided first aid.", s: "The ambulance / paramedics", v: "arrived / immediately provided", adv: "Last night + at the scene + within five minutes / first aid", vocab: "ambulance: xe cứu thương, scene: hiện trường, paramedic: nhân viên y tế cấp cứu, first aid: sơ cứu", model: "Tối qua xe cứu thương đã đến hiện trường trong vòng năm phút, và các nhân viên cấp cứu lập tức tiến hành sơ cứu.", keys: ["tối qua", "xe cứu thương", "đến", "hiện trường", "năm phút", "cấp cứu", "sơ cứu"] },
+{ id: 93, topic: "health", tier: "5", label: "[Y tế] Câu phức 1 (because)", en: "Regular health check-ups are crucial because they help detect serious illnesses at an early stage.", s: "Regular health check-ups / they", v: "are crucial / help detect", adv: "because (vì), at an early stage (ở giai đoạn sớm)", vocab: "health check-up: khám sức khỏe, crucial: tối quan trọng, detect: phát hiện, early stage: giai đoạn sớm", model: "Khám sức khỏe định kỳ là điều tối quan trọng vì chúng giúp phát hiện các bệnh nghiêm trọng ở giai đoạn sớm.", keys: ["khám sức khỏe", "định kỳ", "quan trọng", "vì", "phát hiện", "bệnh", "giai đoạn sớm"] },
+{ id: 94, topic: "health", tier: "5", label: "[Y tế] Câu phức 2 (If)", en: "If you experience severe chest pain or shortness of breath, you should seek emergency medical care immediately.", s: "If you / you", v: "experience / should seek", adv: "immediately (ngay lập tức)", vocab: "chest pain: đau ngực, shortness of breath: khó thở, emergency medical care: chăm sóc y tế khẩn cấp", model: "Nếu bạn bị đau ngực dữ dội hoặc khó thở, bạn nên tìm kiếm sự chăm sóc y tế khẩn cấp ngay lập tức.", keys: ["nếu", "đau ngực", "khó thở", "nên", "y tế", "khẩn cấp", "cấp cứu", "ngay lập tức"] },
+{ id: 95, topic: "health", tier: "6", label: "[Y tế] Đoạn văn 1: Dinh dưỡng cân bằng", en: "Maintaining a balanced diet is one of the best ways to strengthen your immune system. You should eat more fresh vegetables, fruits, and whole grains while limiting sugar and processed foods. Combined with regular physical activity, healthy eating reduces the risk of chronic diseases.", s: "Maintaining a balanced diet / you / healthy eating", v: "is one of the best ways / should eat / reduces the risk", adv: "to strengthen immune system / while limiting sugar / combined with physical activity", vocab: "balanced diet: chế độ ăn cân bằng, immune system: hệ miễn dịch, processed food: thực phẩm chế biến sẵn, chronic disease: bệnh mãn tính", model: "Duy trì chế độ ăn uống cân bằng là một trong những cách tốt nhất để tăng cường hệ miễn dịch của bạn. Bạn nên ăn nhiều rau tươi, trái cây và ngũ cốc nguyên hạt đồng thời hạn chế đường và thực phẩm chế biến sẵn. Kết hợp với hoạt động thể chất đều đặn, ăn uống lành mạnh giúp giảm nguy cơ mắc các bệnh mãn tính.", keys: ["chế độ ăn", "cân bằng", "hệ miễn dịch", "rau", "trái cây", "ngũ cốc", "hạn chế", "đường", "chế biến sẵn", "thể chất", "giảm", "bệnh mãn tính"] },
+{ id: 96, topic: "health", tier: "6", label: "[Y tế] Đoạn văn 2: Sức khỏe tinh thần", en: "Mental health is just as important as physical health in our busy modern lives. Chronic stress from work or study can lead to anxiety, fatigue, and weakened concentration. Taking short breaks, practicing deep breathing, and talking to loved ones can effectively relieve daily pressure.", s: "Mental health / chronic stress / taking breaks and talking", v: "is as important / can lead to / can relieve", adv: "in modern lives / from work or study / effectively", vocab: "mental health: sức khỏe tinh thần, anxiety: sự lo âu, fatigue: sự mệt mỏi, relieve pressure: giải tỏa áp lực", model: "Sức khỏe tinh thần cũng quan trọng ngang bằng với sức khỏe thể chất trong cuộc sống hiện đại bận rộn. Căng thẳng kéo dài từ công việc hoặc học tập có thể dẫn đến lo âu, mệt mỏi và suy giảm khả năng tập trung. Nghỉ giải lao ngắn, tập hít thở sâu và trò chuyện với người thân có thể giải tỏa áp lực hằng ngày một cách hiệu quả.", keys: ["sức khỏe tinh thần", "quan trọng", "thể chất", "căng thẳng", "stress", "lo âu", "mệt mỏi", "tập trung", "nghỉ", "hít thở", "trò chuyện", "giải tỏa", "áp lực"] },
+// ================= CHỦ ĐỀ 5: CÔNG NGHỆ (12 CÂU) =================
+{ id: 97, topic: "tech", tier: "1", label: "[Công nghệ] Câu đơn 1", en: "Developers write clean code.", s: "Developers (Các lập trình viên)", v: "write (viết)", adv: "clean code (mã nguồn sạch/tối ưu)", vocab: "developer: lập trình viên, clean code: mã nguồn sạch", model: "Các lập trình viên viết mã nguồn sạch.", keys: ["lập trình viên", "viết", "mã", "code"] },
+{ id: 98, topic: "tech", tier: "1", label: "[Công nghệ] Câu đơn 2", en: "Hackers steal sensitive data.", s: "Hackers (Tin tặc)", v: "steal (đánh cắp)", adv: "sensitive data (dữ liệu nhạy cảm)", vocab: "hacker: tin tặc, steal: đánh cắp, sensitive data: dữ liệu nhạy cảm", model: "Tin tặc đánh cắp dữ liệu nhạy cảm.", keys: ["tin tặc", "hacker", "đánh cắp", "lấy cắp", "dữ liệu", "nhạy cảm"] },
+{ id: 99, topic: "tech", tier: "2", label: "[Công nghệ] Câu đơn mở rộng S", en: "Artificial intelligence algorithms quickly process millions of data points.", s: "Artificial intelligence algorithms (Các thuật toán trí tuệ nhân tạo)", v: "quickly process (xử lý nhanh chóng)", adv: "millions of data points (hàng triệu điểm dữ liệu)", vocab: "artificial intelligence (AI): trí tuệ nhân tạo, algorithm: thuật toán, process: xử lý", model: "Các thuật toán trí tuệ nhân tạo xử lý nhanh chóng hàng triệu điểm dữ liệu.", keys: ["thuật toán", "trí tuệ nhân tạo", "ai", "xử lý", "nhanh", "triệu", "dữ liệu"] },
+{ id: 100, topic: "tech", tier: "2", label: "[Công nghệ] Câu đơn mở rộng Adv", en: "Users should back up important files to the cloud automatically every week.", s: "Users (Người dùng)", v: "should back up (nên sao lưu)", adv: "important files + to the cloud + automatically + every week", vocab: "back up: sao lưu, cloud: đám mây, automatically: tự động", model: "Người dùng nên sao lưu các tệp quan trọng lên đám mây một cách tự động mỗi tuần.", keys: ["người dùng", "nên", "sao lưu", "tệp", "file", "quan trọng", "đám mây", "tự động", "tuần"] },
+{ id: 101, topic: "tech", tier: "3", label: "[Công nghệ] Câu kép 1 (so)", en: "The Wi-Fi signal was weak, so the video buffered.", s: "The Wi-Fi signal / the video", v: "was weak / buffered", adv: "so (vì vậy)", vocab: "signal: tín hiệu, weak: yếu, buffer: tải chậm/giật lag", model: "Tín hiệu Wi-Fi yếu, vì vậy video bị tải chậm.", keys: ["tín hiệu", "wifi", "wi-fi", "yếu", "vì vậy", "video", "tải chậm", "giật", "đứng"] },
+{ id: 102, topic: "tech", tier: "3", label: "[Công nghệ] Câu kép 2 (but)", en: "This smartphone is compact, but its battery lasts all day.", s: "This smartphone / its battery", v: "is compact / lasts", adv: "but (nhưng), all day (cả ngày)", vocab: "compact: nhỏ gọn, battery: pin, last: kéo dài/trụ được", model: "Chiếc điện thoại thông minh này nhỏ gọn, nhưng pin của nó dùng được cả ngày.", keys: ["điện thoại", "nhỏ gọn", "nhưng", "pin", "cả ngày"] },
+{ id: 103, topic: "tech", tier: "4", label: "[Công nghệ] Câu kép mở rộng S", en: "The cybersecurity team detected an unusual login attempt, so they immediately locked the user account.", s: "The cybersecurity team / they", v: "detected / immediately locked", adv: "an unusual login attempt / the user account", vocab: "cybersecurity: an ninh mạng, detect: phát hiện, login attempt: lượt đăng nhập", model: "Đội ngũ an ninh mạng đã phát hiện một lượt đăng nhập bất thường, vì vậy họ lập tức khóa tài khoản người dùng.", keys: ["an ninh mạng", "phát hiện", "đăng nhập", "bất thường", "vì vậy", "khóa", "tài khoản"] },
+{ id: 104, topic: "tech", tier: "4", label: "[Công nghệ] Câu kép mở rộng Adv", en: "Last night the tech giant unveiled its newest laptop model online, and millions of viewers watched the livestream.", s: "The tech giant / millions of viewers", v: "unveiled / watched", adv: "Last night + online / the livestream", vocab: "tech giant: gã khổng lồ công nghệ, unveil: ra mắt/công bố, livestream: phát trực tiếp", model: "Tối qua gã khổng lồ công nghệ đã ra mắt mẫu máy tính xách tay mới nhất trực tuyến, và hàng triệu người xem đã theo dõi buổi phát trực tiếp.", keys: ["tối qua", "công nghệ", "ra mắt", "máy tính", "laptop", "trực tuyến", "triệu", "người xem", "phát trực tiếp", "livestream"] },
+{ id: 105, topic: "tech", tier: "5", label: "[Công nghệ] Câu phức 1 (because)", en: "Many companies are adopting cloud computing because it reduces infrastructure costs and improves scalability.", s: "Many companies / it", v: "are adopting / reduces and improves", adv: "because (vì)", vocab: "adopt: áp dụng, cloud computing: điện toán đám mây, infrastructure: cơ sở hạ tầng, scalability: khả năng mở rộng", model: "Nhiều công ty đang áp dụng điện toán đám mây vì nó giúp giảm chi phí cơ sở hạ tầng và cải thiện khả năng mở rộng.", keys: ["công ty", "áp dụng", "điện toán đám mây", "vì", "giảm", "chi phí", "hạ tầng", "mở rộng"] },
+{ id: 106, topic: "tech", tier: "5", label: "[Công nghệ] Câu phức 2 (which)", en: "The facial recognition feature which unlocks your phone in milliseconds uses advanced infrared sensors.", s: "The facial recognition feature which unlocks your phone", v: "uses", adv: "in milliseconds / advanced infrared sensors", vocab: "facial recognition: nhận diện khuôn mặt, millisecond: mili giây, infrared sensor: cảm biến hồng ngoại", model: "Tính năng nhận diện khuôn mặt mở khóa điện thoại của bạn chỉ trong vài mili giây sử dụng các cảm biến hồng ngoại tiên tiến.", keys: ["nhận diện khuôn mặt", "mở khóa", "điện thoại", "mili giây", "sử dụng", "cảm biến", "hồng ngoại"] },
+{ id: 107, topic: "tech", tier: "6", label: "[Công nghệ] Đoạn văn 1: An toàn mạng", en: "Protecting personal privacy online has become more critical than ever in the digital age. Users should create strong, unique passwords and enable two-factor authentication for all important accounts. Avoiding suspicious links in unknown emails also prevents malware from infecting your devices.", s: "Protecting personal privacy / users / avoiding suspicious links", v: "has become critical / should create and enable / prevents infecting", adv: "in the digital age / for important accounts / in unknown emails", vocab: "privacy: quyền riêng tư, two-factor authentication: xác thực hai yếu tố, suspicious link: đường dẫn đáng ngờ, malware: phần mềm độc hại", model: "Bảo vệ quyền riêng tư cá nhân trực tuyến đã trở nên quan trọng hơn bao giờ hết trong kỷ nguyên số. Người dùng nên tạo mật khẩu mạnh, duy nhất và bật xác thực hai yếu tố cho tất cả các tài khoản quan trọng. Tránh các đường liên kết đáng ngờ trong email lạ cũng ngăn phần mềm độc hại lây nhiễm vào thiết bị của bạn.", keys: ["bảo vệ", "riêng tư", "trực tuyến", "kỷ nguyên số", "mật khẩu", "xác thực hai yếu tố", "tài khoản", "liên kết", "link", "đáng ngờ", "email", "phần mềm độc hại", "thiết bị"] },
+{ id: 108, topic: "tech", tier: "6", label: "[Công nghệ] Đoạn văn 2: Nhà thông minh", en: "Smart home devices allow homeowners to control lighting, security cameras, and air conditioners via smartphone apps. By automating daily routines, these technologies provide greater convenience and help save electricity. For instance, smart thermostats automatically adjust room temperature when nobody is at home.", s: "Smart home devices / these technologies / smart thermostats", v: "allow homeowners to control / provide and help save / automatically adjust", adv: "via smartphone apps / by automating routines / when nobody is at home", vocab: "smart home: nhà thông minh, automate: tự động hóa, thermostat: bộ điều chỉnh nhiệt độ", model: "Các thiết bị nhà thông minh cho phép chủ nhà điều khiển hệ thống chiếu sáng, camera an ninh và điều hòa không khí thông qua ứng dụng điện thoại thông minh. Bằng cách tự động hóa các thói quen hằng ngày, những công nghệ này mang lại sự tiện lợi cao hơn và giúp tiết kiệm điện. Ví dụ, bộ điều nhiệt thông minh tự động điều chỉnh nhiệt độ phòng khi không có ai ở nhà.", keys: ["nhà thông minh", "điều khiển", "chiếu sáng", "đèn", "camera", "điều hòa", "ứng dụng", "tự động", "tiện lợi", "tiết kiệm điện", "nhiệt độ"] },
+// ================= CHỦ ĐỀ 6: THƯƠNG MẠI & KINH DOANH (12 CÂU) =================
+{ id: 109, topic: "business", tier: "1", label: "[Thương mại] Câu đơn 1", en: "Exports grew rapidly.", s: "Exports (Hoạt động xuất khẩu)", v: "grew (đã tăng trưởng)", adv: "rapidly (nhanh chóng)", vocab: "export: xuất khẩu, grow: tăng trưởng, rapidly: nhanh chóng", model: "Hoạt động xuất khẩu tăng trưởng nhanh chóng.", keys: ["xuất khẩu", "tăng trưởng", "tăng", "nhanh"] },
+{ id: 110, topic: "business", tier: "1", label: "[Thương mại] Câu đơn 2", en: "Investors bought company shares.", s: "Investors (Các nhà đầu tư)", v: "bought (đã mua)", adv: "company shares (cổ phiếu công ty)", vocab: "investor: nhà đầu tư, share: cổ phiếu", model: "Các nhà đầu tư đã mua cổ phiếu công ty.", keys: ["nhà đầu tư", "mua", "cổ phiếu", "công ty"] },
+{ id: 111, topic: "business", tier: "2", label: "[Thương mại] Câu đơn mở rộng S", en: "Leading e-commerce platforms in Southeast Asia attract millions of online shoppers.", s: "Leading e-commerce platforms in Southeast Asia (Các nền tảng thương mại điện tử hàng đầu ở Đông Nam Á)", v: "attract (thu hút)", adv: "millions of online shoppers (hàng triệu người mua sắm trực tuyến)", vocab: "e-commerce platform: nền tảng thương mại điện tử, Southeast Asia: Đông Nam Á, shopper: người mua sắm", model: "Các nền tảng thương mại điện tử hàng đầu ở Đông Nam Á thu hút hàng triệu người mua sắm trực tuyến.", keys: ["nền tảng", "thương mại điện tử", "hàng đầu", "đông nam á", "thu hút", "triệu", "mua sắm", "trực tuyến"] },
+{ id: 112, topic: "business", tier: "2", label: "[Thương mại] Câu đơn mở rộng Adv", en: "The factory manufactures eco-friendly packaging materials strictly according to international standards.", s: "The factory (Nhà máy)", v: "manufactures (sản xuất)", adv: "eco-friendly packaging materials + strictly according to international standards", vocab: "manufacture: sản xuất, eco-friendly: thân thiện với môi trường, packaging: bao bì", model: "Nhà máy sản xuất các vật liệu bao bì thân thiện với môi trường tuân thủ nghiêm ngặt các tiêu chuẩn quốc tế.", keys: ["nhà máy", "sản xuất", "bao bì", "thân thiện", "môi trường", "nghiêm ngặt", "tiêu chuẩn", "quốc tế"] },
+{ id: 113, topic: "business", tier: "3", label: "[Thương mại] Câu kép 1 (so)", en: "Raw material prices rose, so production costs increased.", s: "Raw material prices / production costs", v: "rose / increased", adv: "so (vì vậy)", vocab: "raw material: nguyên liệu thô, production cost: chi phí sản xuất", model: "Giá nguyên liệu thô tăng, vì vậy chi phí sản xuất cũng tăng theo.", keys: ["giá", "nguyên liệu", "tăng", "vì vậy", "chi phí", "sản xuất"] },
+{ id: 114, topic: "business", tier: "3", label: "[Thương mại] Câu kép 2 (but)", en: "Sales volume dropped slightly, but net profit remained stable.", s: "Sales volume / net profit", v: "dropped slightly / remained stable", adv: "but (nhưng)", vocab: "sales volume: sản lượng bán hàng, net profit: lợi nhuận ròng, stable: ổn định", model: "Sản lượng bán hàng giảm nhẹ, nhưng lợi nhuận ròng vẫn ổn định.", keys: ["sản lượng", "doanh số", "giảm", "nhẹ", "nhưng", "lợi nhuận", "ròng", "ổn định"] },
+{ id: 115, topic: "business", tier: "4", label: "[Thương mại] Câu kép mở rộng S", en: "The customs clearance process took longer than expected, so the retail chain delayed its seasonal product launch.", s: "The customs clearance process / the retail chain", v: "took longer / delayed", adv: "than expected / its seasonal product launch", vocab: "customs clearance: thông quan hải quan, retail chain: chuỗi bán lẻ, delay: trì hoãn", model: "Quá trình thông quan hải quan mất nhiều thời gian hơn dự kiến, vì vậy chuỗi bán lẻ đã trì hoãn việc ra mắt sản phẩm theo mùa.", keys: ["thông quan", "hải quan", "lâu", "dự kiến", "vì vậy", "chuỗi bán lẻ", "trì hoãn", "hoãn", "ra mắt", "sản phẩm"] },
+{ id: 116, topic: "business", tier: "4", label: "[Thương mại] Câu kép mở rộng Adv", en: "Last quarter our startup successfully raised two million dollars from angel investors, and we opened two new branches in Hanoi.", s: "Our startup / we", v: "successfully raised / opened", adv: "Last quarter + from angel investors / two new branches in Hanoi", vocab: "startup: công ty khởi nghiệp, raise funds/capital: huy động vốn, angel investor: nhà đầu tư thiên thần", model: "Quý trước công ty khởi nghiệp của chúng tôi đã huy động thành công hai triệu đô la từ các nhà đầu tư thiên thần, và chúng tôi đã mở thêm hai chi nhánh mới tại Hà Nội.", keys: ["quý trước", "khởi nghiệp", "startup", "huy động", "gọi vốn", "hai triệu", "nhà đầu tư", "mở", "chi nhánh", "hà nội"] },
+{ id: 117, topic: "business", tier: "5", label: "[Thương mại] Câu phức 1 (because)", en: "Local brands are gaining market share because they understand domestic consumer preferences better than foreign competitors.", s: "Local brands / they", v: "are gaining / understand", adv: "because (vì), better than foreign competitors", vocab: "market share: thị phần, domestic: nội địa/trong nước, preference: thị hiếu/sở thích, competitor: đối thủ cạnh tranh", model: "Các thương hiệu nội địa đang giành thêm thị phần vì họ hiểu rõ thị hiếu người tiêu dùng trong nước hơn các đối thủ nước ngoài.", keys: ["thương hiệu", "nội địa", "thị phần", "vì", "hiểu", "thị hiếu", "người tiêu dùng", "đối thủ", "nước ngoài"] },
+{ id: 118, topic: "business", tier: "5", label: "[Thương mại] Câu phức 2 (If)", en: "If the supplier fails to deliver the goods on schedule, they will have to pay a penalty fee.", s: "If the supplier / they", v: "fails to deliver / will have to pay", adv: "on schedule (đúng tiến độ)", vocab: "fail to: không thể/thất bại trong việc, on schedule: đúng lịch trình, penalty fee: phí phạt", model: "Nếu nhà cung cấp không giao hàng đúng tiến độ, họ sẽ phải trả một khoản phí phạt.", keys: ["nếu", "nhà cung cấp", "không", "giao hàng", "đúng", "tiến độ", "lịch", "trả", "phí phạt", "phạt"] },
+{ id: 119, topic: "business", tier: "6", label: "[Thương mại] Đoạn văn 1: Chuỗi cung ứng", en: "Diversifying supply chains has become a top priority for global manufacturers in recent years. Relying on a single supplier exposes businesses to high risks during unexpected disruptions. By partnering with multiple vendors across different regions, companies ensure steady production and faster delivery.", s: "Diversifying supply chains / relying on a single supplier / companies", v: "has become a priority / exposes to risks / ensure production and delivery", adv: "for global manufacturers / during disruptions / across different regions", vocab: "diversify: đa dạng hóa, supply chain: chuỗi cung ứng, disruption: sự gián đoạn, vendor: nhà cung ứng", model: "Đa dạng hóa chuỗi cung ứng đã trở thành ưu tiên hàng đầu của các nhà sản xuất toàn cầu trong những năm gần đây. Việc phụ thuộc vào một nhà cung cấp duy nhất khiến doanh nghiệp đối mặt với rủi ro cao trong những đợt gián đoạn bất ngờ. Bằng cách hợp tác với nhiều nhà cung ứng ở các khu vực khác nhau, các công ty đảm bảo sản xuất ổn định và giao hàng nhanh hơn.", keys: ["đa dạng hóa", "chuỗi cung ứng", "ưu tiên", "nhà sản xuất", "phụ thuộc", "nhà cung cấp", "rủi ro", "gián đoạn", "hợp tác", "sản xuất", "ổn định", "giao hàng"] },
+{ id: 120, topic: "business", tier: "6", label: "[Thương mại] Đoạn văn 2: Thương mại điện tử", en: "Cross-border e-commerce allows small businesses to sell their products directly to international customers. With integrated payment gateways and reliable shipping services, expanding into overseas markets is easier than ever. However, sellers must carefully research local tax laws and cultural preferences before launching.", s: "Cross-border e-commerce / expanding into overseas markets / sellers", v: "allows small businesses to sell / is easier than ever / must carefully research", adv: "directly to international customers / with integrated payment gateways / before launching", vocab: "cross-border: xuyên biên giới, payment gateway: cổng thanh toán, overseas market: thị trường nước ngoài", model: "Thương mại điện tử xuyên biên giới cho phép các doanh nghiệp nhỏ bán sản phẩm trực tiếp cho khách hàng quốc tế. Với các cổng thanh toán tích hợp và dịch vụ vận chuyển đáng tin cậy, việc mở rộng sang thị trường nước ngoài trở nên dễ dàng hơn bao giờ hết. Tuy nhiên, người bán phải nghiên cứu kỹ luật thuế địa phương và sở thích văn hóa trước khi ra mắt.", keys: ["thương mại điện tử", "xuyên biên giới", "doanh nghiệp nhỏ", "bán", "khách hàng", "quốc tế", "cổng thanh toán", "vận chuyển", "mở rộng", "thị trường", "người bán", "nghiên cứu", "thuế", "văn hóa"] },
+// ================= BỔ SUNG CHỦ ĐỀ 3: DU LỊCH (+24 CÂU = 36 CÂU) =================
+{ id: 121, topic: "travel", tier: "1", label: "[Du lịch] Câu đơn 3", en: "Tourists take photos.", s: "Tourists (Du khách)", v: "take (chụp)", adv: "photos (ảnh)", vocab: "tourist: du khách, take photos: chụp ảnh", model: "Du khách chụp ảnh.", keys: ["du khách", "khách", "chụp", "ảnh"] },
+{ id: 122, topic: "travel", tier: "1", label: "[Du lịch] Câu đơn 4", en: "The train departed early.", s: "The train (Chuyến tàu)", v: "departed (đã khởi hành)", adv: "early (sớm)", vocab: "train: tàu hỏa, depart: khởi hành", model: "Chuyến tàu đã khởi hành sớm.", keys: ["tàu", "khởi hành", "chạy", "sớm"] },
+{ id: 123, topic: "travel", tier: "1", label: "[Du lịch] Câu đơn 5", en: "She packed her backpack.", s: "She (Cô ấy)", v: "packed (đã đóng gói/xếp đồ vào)", adv: "her backpack (ba lô của cô ấy)", vocab: "pack: đóng gói/xếp đồ, backpack: ba lô", model: "Cô ấy đã xếp đồ vào ba lô của mình.", keys: ["cô ấy", "xếp", "đóng gói", "ba lô"] },
+{ id: 124, topic: "travel", tier: "1", label: "[Du lịch] Câu đơn 6", en: "We exchanged foreign currency.", s: "We (Chúng tôi)", v: "exchanged (đã đổi)", adv: "foreign currency (ngoại tệ)", vocab: "exchange: trao đổi/đổi tiền, foreign currency: ngoại tệ", model: "Chúng tôi đã đổi ngoại tệ.", keys: ["chúng tôi", "đổi", "ngoại tệ", "tiền"] },
+{ id: 125, topic: "travel", tier: "2", label: "[Du lịch] Câu đơn mở rộng S (2)", en: "Curious foreign visitors at the night market tasted local street food.", s: "Curious foreign visitors at the night market (Những du khách nước ngoài tò mò tại chợ đêm)", v: "tasted (đã nếm thử)", adv: "local street food (ẩm thực đường phố địa phương)", vocab: "curious: tò mò, night market: chợ đêm, taste: nếm thử", model: "Những du khách nước ngoài tò mò tại chợ đêm đã nếm thử ẩm thực đường phố địa phương.", keys: ["du khách", "nước ngoài", "chợ đêm", "nếm", "thử", "ẩm thực", "đường phố"] },
+{ id: 126, topic: "travel", tier: "2", label: "[Du lịch] Câu đơn mở rộng V (1)", en: "The experienced tour guide enthusiastically introduced and explained the history of the royal palace.", s: "The experienced tour guide", v: "enthusiastically introduced and explained (nhiệt tình giới thiệu và giải thích)", adv: "the history of the royal palace (lịch sử của cung điện hoàng gia)", vocab: "royal palace: cung điện hoàng gia, history: lịch sử", model: "Người hướng dẫn viên giàu kinh nghiệm đã nhiệt tình giới thiệu và giải thích lịch sử của cung điện hoàng gia.", keys: ["hướng dẫn viên", "giới thiệu", "giải thích", "lịch sử", "cung điện", "hoàng gia"] },
+{ id: 127, topic: "travel", tier: "2", label: "[Du lịch] Câu đơn mở rộng V (2)", en: "Travelers can easily compare and reserve boutique hotels online.", s: "Travelers (Du khách)", v: "can easily compare and reserve (có thể dễ dàng so sánh và đặt trước)", adv: "boutique hotels online (các khách sạn nhỏ xinh trực tuyến)", vocab: "compare: so sánh, boutique hotel: khách sạn phong cách nhỏ gọn", model: "Du khách có thể dễ dàng so sánh và đặt trước các khách sạn nhỏ xinh trực tuyến.", keys: ["du khách", "so sánh", "đặt", "khách sạn", "trực tuyến", "online"] },
+{ id: 128, topic: "travel", tier: "2", label: "[Du lịch] Câu đơn mở rộng Adv (2)", en: "Hundreds of tourists gather cheerfully on the main square every New Year's Eve.", s: "Hundreds of tourists (Hàng trăm du khách)", v: "gather (tập trung)", adv: "cheerfully + on the main square + every New Year's Eve", vocab: "gather: tụ họp/tập trung, main square: quảng trường chính, New Year's Eve: đêm giao thừa", model: "Hàng trăm du khách tập trung vui vẻ trên quảng trường chính vào mỗi đêm giao thừa.", keys: ["du khách", "tập trung", "quảng trường", "giao thừa"] },
+{ id: 129, topic: "travel", tier: "3", label: "[Du lịch] Câu kép 3 (and)", en: "We visited the museum, and we bought souvenirs.", s: "We / we", v: "visited / bought", adv: "and (và)", vocab: "museum: bảo tàng, souvenir: quà lưu niệm", model: "Chúng tôi đã tham quan bảo tàng và mua quà lưu niệm.", keys: ["tham quan", "bảo tàng", "và", "mua", "quà lưu niệm"] },
+{ id: 130, topic: "travel", tier: "3", label: "[Du lịch] Câu kép 4 (so)", en: "The hotel was fully booked, so we rented an apartment.", s: "The hotel / we", v: "was fully booked / rented", adv: "so (vì vậy)", vocab: "fully booked: kín phòng/hết chỗ, apartment: căn hộ", model: "Khách sạn đã kín phòng, vì vậy chúng tôi đã thuê một căn hộ.", keys: ["khách sạn", "kín phòng", "hết phòng", "vì vậy", "thuê", "căn hộ"] },
+{ id: 131, topic: "travel", tier: "3", label: "[Du lịch] Câu kép 5 (but)", en: "The island is remote, but the beaches are pristine.", s: "The island / the beaches", v: "is remote / are pristine", adv: "but (nhưng)", vocab: "remote: hẻo lánh/xa xôi, pristine: hoang sơ/tinh khôi", model: "Hòn đảo này khá xa xôi, nhưng những bãi biển ở đây rất hoang sơ.", keys: ["đảo", "xa", "hẻo lánh", "nhưng", "bãi biển", "hoang sơ"] },
+{ id: 132, topic: "travel", tier: "3", label: "[Du lịch] Câu kép 6 (or)", en: "You can take a taxi, or you can ride the subway.", s: "You / you", v: "can take / can ride", adv: "or (hoặc)", vocab: "subway: tàu điện ngầm", model: "Bạn có thể bắt taxi, hoặc bạn có thể đi tàu điện ngầm.", keys: ["taxi", "hoặc", "tàu điện ngầm"] },
+{ id: 133, topic: "travel", tier: "4", label: "[Du lịch] Câu kép mở rộng S (2)", en: "Thick morning fog covered the mountain pass, so the tour bus driver slowed down carefully.", s: "Thick morning fog / the tour bus driver", v: "covered / slowed down", adv: "the mountain pass / carefully", vocab: "fog: sương mù, mountain pass: đèo núi, slow down: giảm tốc độ", model: "Sương mù dày đặc buổi sáng bao phủ con đèo, vì vậy tài xế xe buýt du lịch đã cẩn thận giảm tốc độ.", keys: ["sương mù", "buổi sáng", "đèo", "vì vậy", "tài xế", "xe buýt", "giảm tốc độ"] },
+{ id: 134, topic: "travel", tier: "4", label: "[Du lịch] Câu kép mở rộng V (1)", en: "The flight attendants warmly welcomed passengers onboard, and the pilot briefly announced the flight duration.", s: "The flight attendants / the pilot", v: "warmly welcomed / briefly announced", adv: "onboard / the flight duration", vocab: "flight attendant: tiếp viên hàng không, pilot: phi công, flight duration: thời gian bay", model: "Các tiếp viên hàng không nồng nhiệt chào đón hành khách lên máy bay, và cơ trưởng thông báo ngắn gọn về thời gian bay.", keys: ["tiếp viên", "chào đón", "hành khách", "phi công", "cơ trưởng", "thông báo", "thời gian bay"] },
+{ id: 135, topic: "travel", tier: "4", label: "[Du lịch] Câu kép mở rộng V (2)", en: "Local fishermen skillfully rowed their bamboo boats, and excited tourists filmed the floating market.", s: "Local fishermen / excited tourists", v: "skillfully rowed / filmed", adv: "their bamboo boats / the floating market", vocab: "fisherman: ngư dân, row: chèo thuyền, floating market: chợ nổi", model: "Ngư dân địa phương khéo léo chèo những chiếc thuyền tre, và du khách hào hứng quay phim cảnh chợ nổi.", keys: ["ngư dân", "chèo", "thuyền", "du khách", "quay phim", "chợ nổi"] },
+{ id: 136, topic: "travel", tier: "4", label: "[Du lịch] Câu kép mở rộng Adv (2)", en: "Early this morning we arrived at the ancient capital by train, and we immediately visited the imperial citadel.", s: "We / we", v: "arrived / immediately visited", adv: "Early this morning + at the ancient capital + by train / the imperial citadel", vocab: "ancient capital: cố đô, imperial citadel: hoàng thành", model: "Sáng sớm nay chúng tôi đã đến cố đô bằng tàu hỏa, và chúng tôi lập tức đi tham quan hoàng thành.", keys: ["sáng sớm", "cố đô", "tàu hỏa", "tham quan", "hoàng thành"] },
+{ id: 137, topic: "travel", tier: "5", label: "[Du lịch] Câu phức 3 (although)", en: "Although language barriers sometimes cause minor confusion, local people are always willing to help travelers.", s: "Language barriers / local people", v: "cause / are willing to help", adv: "Although (Mặc dù), sometimes", vocab: "language barrier: rào cản ngôn ngữ, confusion: sự nhầm lẫn/bối rối", model: "Mặc dù rào cản ngôn ngữ đôi khi gây ra chút bối rối nhỏ, người dân địa phương luôn sẵn lòng giúp đỡ du khách.", keys: ["mặc dù", "rào cản ngôn ngữ", "bối rối", "nhầm lẫn", "người dân", "sẵn lòng", "giúp đỡ", "du khách"] },
+{ id: 138, topic: "travel", tier: "5", label: "[Du lịch] Câu phức 4 (If)", en: "If you buy travel insurance before your trip, you will be protected against unexpected medical emergencies.", s: "If you / you", v: "buy / will be protected", adv: "before your trip / against medical emergencies", vocab: "travel insurance: bảo hiểm du lịch, unexpected: bất ngờ, medical emergency: trường hợp y tế khẩn cấp", model: "Nếu bạn mua bảo hiểm du lịch trước chuyến đi, bạn sẽ được bảo vệ trước các trường hợp y tế khẩn cấp bất ngờ.", keys: ["nếu", "mua", "bảo hiểm du lịch", "trước", "bảo vệ", "y tế", "khẩn cấp"] },
+{ id: 139, topic: "travel", tier: "5", label: "[Du lịch] Câu phức 5 (when)", en: "When visitors enter sacred temples in Asia, they should dress modestly and speak quietly.", s: "Visitors / they", v: "enter / should dress and speak", adv: "When (Khi), modestly (kín đáo/lịch sự), quietly (nhỏ nhẹ)", vocab: "sacred temple: ngôi đền linh thiêng, dress modestly: ăn mặc kín đáo", model: "Khi du khách bước vào các ngôi đền linh thiêng ở châu Á, họ nên ăn mặc kín đáo và nói chuyện nhỏ nhẹ.", keys: ["khi", "du khách", "đền", "chùa", "linh thiêng", "châu á", "ăn mặc", "kín đáo", "nói", "nhỏ nhẹ"] },
+{ id: 140, topic: "travel", tier: "5", label: "[Du lịch] Câu phức 6 (who)", en: "Travelers who prefer independent adventures often use mobile maps to explore hidden alleys.", s: "Travelers who prefer independent adventures", v: "often use", adv: "mobile maps / to explore hidden alleys", vocab: "independent adventure: chuyến phiêu lưu tự túc, hidden alley: con hẻm nhỏ khuất nẻo", model: "Những du khách thích các chuyến phiêu lưu tự túc thường sử dụng bản đồ trên điện thoại để khám phá những con hẻm nhỏ.", keys: ["du khách", "thích", "tự túc", "phiêu lưu", "bản đồ", "khám phá", "hẻm"] },
+{ id: 141, topic: "travel", tier: "6", label: "[Du lịch] Đoạn văn 3: Du lịch một mình", en: "Traveling solo gives you complete freedom to design your own itinerary and move at your own pace. Without waiting for companions, you can spend hours at a museum or change plans spontaneously. Moreover, solo travelers often make new friends more easily along the journey.", s: "Traveling solo / you / solo travelers", v: "gives freedom / can spend or change / make new friends", adv: "to design itinerary / without waiting for companions / along the journey", vocab: "travel solo: du lịch một mình, itinerary: lịch trình, spontaneously: ngẫu hứng", model: "Du lịch một mình mang lại cho bạn sự tự do hoàn toàn để tự thiết kế lịch trình và di chuyển theo nhịp độ riêng. Không cần chờ đợi bạn đồng hành, bạn có thể dành hàng giờ ở bảo tàng hoặc thay đổi kế hoạch một cách ngẫu hứng. Hơn nữa, những người du lịch một mình thường kết bạn mới dễ dàng hơn trên suốt hành trình.", keys: ["du lịch một mình", "tự do", "lịch trình", "nhịp độ", "chờ đợi", "bảo tàng", "kế hoạch", "ngẫu hứng", "kết bạn", "hành trình"] },
+{ id: 142, topic: "travel", tier: "6", label: "[Du lịch] Đoạn văn 4: Khám phá văn hóa", en: "Experiencing local culture is the most memorable part of any international trip. Trying traditional dishes, attending folk festivals, and learning basic greetings help bridge cultural gaps. When you respect local customs, residents welcome you with genuine warmth and hospitality.", s: "Experiencing local culture / trying dishes and attending festivals / residents", v: "is the most memorable part / help bridge gaps / welcome you", adv: "of any international trip / when you respect customs / with warmth and hospitality", vocab: "folk festival: lễ hội dân gian, cultural gap: khoảng cách văn hóa, hospitality: lòng hiếu khách", model: "Trải nghiệm văn hóa địa phương là phần đáng nhớ nhất của bất kỳ chuyến đi quốc tế nào. Thử các món ăn truyền thống, tham dự lễ hội dân gian và học những câu chào cơ bản giúp thu hẹp khoảng cách văn hóa. Khi bạn tôn trọng phong tục địa phương, người dân sẽ chào đón bạn bằng sự ấm áp chân thành và lòng hiếu khách.", keys: ["trải nghiệm", "văn hóa", "địa phương", "đáng nhớ", "món ăn", "truyền thống", "lễ hội", "câu chào", "tôn trọng", "phong tục", "hiếu khách"] },
+{ id: 143, topic: "travel", tier: "6", label: "[Du lịch] Đoạn văn 5: Đặt vé trực tuyến", en: "Online booking platforms have completely transformed how people plan their holidays today. With just a few clicks, you can compare flight prices, read verified hotel reviews, and book guided tours. Booking early during off-peak seasons also helps you get huge discounts.", s: "Online booking platforms / you / booking early", v: "have transformed / can compare, read, and book / helps get discounts", adv: "how people plan holidays / with a few clicks / during off-peak seasons", vocab: "verified review: đánh giá đã xác thực, off-peak season: mùa thấp điểm", model: "Các nền tảng đặt chỗ trực tuyến đã thay đổi hoàn toàn cách mọi người lên kế hoạch cho kỳ nghỉ ngày nay. Chỉ với vài cú nhấp chuột, bạn có thể so sánh giá vé máy bay, đọc các đánh giá khách sạn đã xác thực và đặt tour có hướng dẫn viên. Đặt sớm vào mùa thấp điểm cũng giúp bạn nhận được mức giảm giá lớn.", keys: ["đặt chỗ", "trực tuyến", "thay đổi", "kế hoạch", "kỳ nghỉ", "so sánh", "giá vé", "đánh giá", "khách sạn", "tour", "mùa thấp điểm", "giảm giá"] },
+{ id: 144, topic: "travel", tier: "6", label: "[Du lịch] Đoạn văn 6: Du lịch bền vững", en: "Responsible tourists always try to minimize their environmental impact when visiting fragile ecosystems. Carrying a reusable water bottle, avoiding single-use plastics, and staying on marked trails protect natural habitats. Small conscious actions ensure that future generations can still enjoy these wonders.", s: "Responsible tourists / carrying bottle and staying on trails / small conscious actions", v: "try to minimize impact / protect habitats / ensure future generations can enjoy", adv: "when visiting ecosystems / on marked trails", vocab: "fragile ecosystem: hệ sinh thái mong manh, reusable: tái sử dụng, natural habitat: môi trường sống tự nhiên", model: "Những du khách có trách nhiệm luôn cố gắng giảm thiểu tác động đến môi trường khi tham quan các hệ sinh thái mong manh. Mang theo bình nước tái sử dụng, tránh đồ nhựa dùng một lần và đi đúng lối mòn được đánh dấu giúp bảo vệ môi trường sống tự nhiên. Những hành động có ý thức nhỏ bé đảm bảo các thế hệ tương lai vẫn có thể chiêm ngưỡng những kỳ quan này.", keys: ["du khách", "trách nhiệm", "giảm thiểu", "môi trường", "hệ sinh thái", "bình nước", "tái sử dụng", "nhựa", "lối mòn", "bảo vệ", "thế hệ tương lai", "kỳ quan"] },
+// ================= BỔ SUNG CHỦ ĐỀ 4: Y TẾ (+24 CÂU = 36 CÂU) =================
+{ id: 145, topic: "health", tier: "1", label: "[Y tế] Câu đơn 3", en: "Surgeons perform delicate operations.", s: "Surgeons (Các bác sĩ phẫu thuật)", v: "perform (thực hiện)", adv: "delicate operations (các ca phẫu thuật tinh vi)", vocab: "surgeon: bác sĩ phẫu thuật, delicate: tinh vi/phức tạp, operation: ca mổ", model: "Các bác sĩ phẫu thuật thực hiện các ca mổ phức tạp.", keys: ["bác sĩ phẫu thuật", "thực hiện", "ca mổ", "phẫu thuật"] },
+{ id: 146, topic: "health", tier: "1", label: "[Y tế] Câu đơn 4", en: "Pharmacists dispense medicines.", s: "Pharmacists (Các dược sĩ)", v: "dispense (cấp phát/bán)", adv: "medicines (thuốc)", vocab: "pharmacist: dược sĩ, dispense: cấp phát thuốc", model: "Các dược sĩ cấp phát thuốc.", keys: ["dược sĩ", "cấp phát", "bán", "thuốc"] },
+{ id: 147, topic: "health", tier: "1", label: "[Y tế] Câu đơn 5", en: "Vitamins boost immunity.", s: "Vitamins (Các loại vitamin)", v: "boost (tăng cường)", adv: "immunity (khả năng miễn dịch)", vocab: "boost: thúc đẩy/tăng cường, immunity: hệ miễn dịch", model: "Các loại vitamin giúp tăng cường khả năng miễn dịch.", keys: ["vitamin", "tăng cường", "miễn dịch"] },
+{ id: 148, topic: "health", tier: "1", label: "[Y tế] Câu đơn 6", en: "She recovered quickly.", s: "She (Cô ấy)", v: "recovered (đã hồi phục)", adv: "quickly (nhanh chóng)", vocab: "recover: bình phục/hồi phục", model: "Cô ấy đã hồi phục nhanh chóng.", keys: ["cô ấy", "hồi phục", "bình phục", "nhanh"] },
+{ id: 149, topic: "health", tier: "2", label: "[Y tế] Câu đơn mở rộng S (2)", en: "Dedicated medical researchers in modern laboratories develop new treatments.", s: "Dedicated medical researchers in modern laboratories (Những nhà nghiên cứu y học tận tâm trong các phòng thí nghiệm hiện đại)", v: "develop (phát triển)", adv: "new treatments (các phương pháp điều trị mới)", vocab: "dedicated: tận tâm, laboratory: phòng thí nghiệm, treatment: phương pháp điều trị", model: "Những nhà nghiên cứu y học tận tâm trong các phòng thí nghiệm hiện đại phát triển các phương pháp điều trị mới.", keys: ["nhà nghiên cứu", "y học", "tận tâm", "phòng thí nghiệm", "phát triển", "điều trị"] },
+{ id: 150, topic: "health", tier: "2", label: "[Y tế] Câu đơn mở rộng V (1)", en: "The pediatrician gently examined and comforted the crying child.", s: "The pediatrician (Bác sĩ nhi khoa)", v: "gently examined and comforted (nhẹ nhàng thăm khám và dỗ dành)", adv: "the crying child (đứa trẻ đang khóc)", vocab: "pediatrician: bác sĩ nhi khoa, comfort: dỗ dành/an ủi", model: "Bác sĩ nhi khoa đã nhẹ nhàng thăm khám và dỗ dành đứa trẻ đang khóc.", keys: ["bác sĩ nhi", "nhẹ nhàng", "khám", "dỗ", "an ủi", "đứa trẻ", "khóc"] },
+{ id: 151, topic: "health", tier: "2", label: "[Y tế] Câu đơn mở rộng V (2)", en: "Dentists strongly recommend brushing and flossing teeth daily.", s: "Dentists (Các nha sĩ)", v: "strongly recommend (khuyến nghị mạnh mẽ)", adv: "brushing and flossing teeth daily (đánh răng và dùng chỉ nha khoa hằng ngày)", vocab: "dentist: nha sĩ, floss: dùng chỉ nha khoa", model: "Các nha sĩ khuyến nghị mạnh mẽ việc đánh răng và dùng chỉ nha khoa hằng ngày.", keys: ["nha sĩ", "khuyến nghị", "khuyên", "đánh răng", "chỉ nha khoa", "hằng ngày"] },
+{ id: 152, topic: "health", tier: "2", label: "[Y tế] Câu đơn mở rộng Adv (2)", en: "Volunteers donated blood generously at the community clinic last Sunday.", s: "Volunteers (Các tình nguyện viên)", v: "donated blood (đã hiến máu)", adv: "generously + at the community clinic + last Sunday", vocab: "donate blood: hiến máu, community clinic: phòng khám cộng đồng", model: "Các tình nguyện viên đã nhiệt tình hiến máu tại phòng khám cộng đồng vào Chủ nhật tuần trước.", keys: ["tình nguyện viên", "hiến máu", "phòng khám", "chủ nhật"] },
+{ id: 153, topic: "health", tier: "3", label: "[Y tế] Câu kép 3 (but)", en: "The medicine tastes bitter, but it relieves pain fast.", s: "The medicine / it", v: "tastes bitter / relieves pain", adv: "but (nhưng), fast (nhanh)", vocab: "relieve pain: giảm đau", model: "Thuốc có vị đắng, nhưng nó giảm đau rất nhanh.", keys: ["thuốc", "đắng", "nhưng", "giảm đau", "nhanh"] },
+{ id: 154, topic: "health", tier: "3", label: "[Y tế] Câu kép 4 (so)", en: "He sprained his ankle, so he used crutches.", s: "He / he", v: "sprained his ankle / used crutches", adv: "so (vì vậy)", vocab: "sprain: bong gân, ankle: mắt cá chân, crutches: nạng gỗ", model: "Anh ấy bị bong gân mắt cá chân, vì vậy anh ấy phải dùng nạng.", keys: ["bong gân", "mắt cá", "cổ chân", "vì vậy", "dùng", "nạng"] },
+{ id: 155, topic: "health", tier: "3", label: "[Y tế] Câu kép 5 (and)", en: "Wash your hands frequently, and wear a mask in crowded places.", s: "(You) / (You)", v: "Wash / wear", adv: "and (và), frequently (thường xuyên)", vocab: "frequently: thường xuyên, crowded place: nơi đông người", model: "Hãy rửa tay thường xuyên và đeo khẩu trang ở những nơi đông người.", keys: ["rửa tay", "thường xuyên", "và", "đeo khẩu trang", "đông người"] },
+{ id: 156, topic: "health", tier: "3", label: "[Y tế] Câu kép 6 (yet)", en: "She felt exhausted, yet she finished her night shift.", s: "She / she", v: "felt exhausted / finished", adv: "yet (tuy nhiên/nhưng)", vocab: "exhausted: kiệt sức, night shift: ca trực đêm", model: "Cô ấy cảm thấy kiệt sức, nhưng cô ấy vẫn hoàn thành ca trực đêm của mình.", keys: ["kiệt sức", "mệt mỏi", "nhưng", "tuy nhiên", "hoàn thành", "ca trực", "ca đêm"] },
+{ id: 157, topic: "health", tier: "4", label: "[Y tế] Câu kép mở rộng S (2)", en: "The emergency room was extremely crowded, so additional nurses arrived to assist the doctors.", s: "The emergency room / additional nurses", v: "was extremely crowded / arrived", adv: "to assist the doctors", vocab: "emergency room: phòng cấp cứu, additional: bổ sung/tăng cường, assist: hỗ trợ", model: "Phòng cấp cứu cực kỳ đông đúc, vì vậy các y tá tăng cường đã đến để hỗ trợ các bác sĩ.", keys: ["phòng cấp cứu", "đông", "vì vậy", "y tá", "tăng cường", "bổ sung", "hỗ trợ", "bác sĩ"] },
+{ id: 158, topic: "health", tier: "4", label: "[Y tế] Câu kép mở rộng V (1)", en: "The nutritionist carefully designed a personalized meal plan, and the athlete strictly followed every instruction.", s: "The nutritionist / the athlete", v: "carefully designed / strictly followed", adv: "a personalized meal plan / every instruction", vocab: "nutritionist: chuyên gia dinh dưỡng, personalized: cá nhân hóa, meal plan: thực đơn", model: "Chuyên gia dinh dưỡng đã thiết kế cẩn thận một thực đơn cá nhân hóa, và vận động viên đã tuân thủ nghiêm ngặt mọi hướng dẫn.", keys: ["chuyên gia dinh dưỡng", "thiết kế", "thực đơn", "cá nhân hóa", "vận động viên", "tuân thủ", "hướng dẫn"] },
+{ id: 159, topic: "health", tier: "4", label: "[Y tế] Câu kép mở rộng V (2)", en: "The physical therapist patiently guided the exercises, and the injured player gradually regained his strength.", s: "The physical therapist / the injured player", v: "patiently guided / gradually regained", adv: "the exercises / his strength", vocab: "physical therapist: chuyên viên vật lý trị liệu, injured: bị chấn thương, regain: lấy lại", model: "Chuyên viên vật lý trị liệu kiên nhẫn hướng dẫn các bài tập, và cầu thủ bị chấn thương dần dần lấy lại sức mạnh.", keys: ["vật lý trị liệu", "hướng dẫn", "bài tập", "cầu thủ", "chấn thương", "lấy lại", "sức mạnh"] },
+{ id: 160, topic: "health", tier: "4", label: "[Y tế] Câu kép mở rộng Adv (2)", en: "Every morning she measures her blood pressure at home, and she records the numbers in a health notebook.", s: "She / she", v: "measures / records", adv: "Every morning + at home / in a health notebook", vocab: "blood pressure: huyết áp, record: ghi chép lại", model: "Mỗi buổi sáng bà ấy tự đo huyết áp tại nhà, và bà ấy ghi lại các chỉ số vào một cuốn sổ theo dõi sức khỏe.", keys: ["mỗi sáng", "đo", "huyết áp", "tại nhà", "ghi", "chỉ số", "sổ", "sức khỏe"] },
+{ id: 161, topic: "health", tier: "5", label: "[Y tế] Câu phức 3 (although)", en: "Although antibiotics effectively treat bacterial infections, they do not work against viral illnesses like the common cold.", s: "Antibiotics / they", v: "treat / do not work", adv: "Although (Mặc dù), against viral illnesses", vocab: "bacterial infection: nhiễm khuẩn, viral illness: bệnh do vi-rút, common cold: cảm lạnh thông thường", model: "Mặc dù thuốc kháng sinh điều trị hiệu quả các bệnh nhiễm khuẩn, nhưng chúng không có tác dụng đối với các bệnh do vi-rút như cảm lạnh thông thường.", keys: ["mặc dù", "kháng sinh", "điều trị", "nhiễm khuẩn", "không", "tác dụng", "vi-rút", "virus", "cảm lạnh"] },
+{ id: 162, topic: "health", tier: "5", label: "[Y tế] Câu phức 4 (which)", en: "Regular aerobic exercise which increases your heart rate significantly lowers the risk of cardiovascular disease.", s: "Regular aerobic exercise which increases your heart rate", v: "significantly lowers", adv: "the risk of cardiovascular disease", vocab: "aerobic exercise: bài tập tim mạch/thể dục nhịp điệu, heart rate: nhịp tim, cardiovascular disease: bệnh tim mạch", model: "Tập thể dục nhịp điệu đều đặn giúp tăng nhịp tim làm giảm đáng kể nguy cơ mắc bệnh tim mạch.", keys: ["thể dục", "nhịp tim", "giảm", "nguy cơ", "bệnh tim mạch"] },
+{ id: 163, topic: "health", tier: "5", label: "[Y tế] Câu phức 5 (when)", en: "When people do not get enough deep sleep, their concentration and memory decline noticeably the next day.", s: "People / their concentration and memory", v: "do not get / decline", adv: "When (Khi), noticeably (rõ rệt), the next day", vocab: "deep sleep: giấc ngủ sâu, decline: suy giảm", model: "Khi mọi người không có đủ giấc ngủ sâu, khả năng tập trung và trí nhớ của họ sẽ suy giảm rõ rệt vào ngày hôm sau.", keys: ["khi", "không", "ngủ sâu", "tập trung", "trí nhớ", "suy giảm", "ngày hôm sau"] },
+{ id: 164, topic: "health", tier: "5", label: "[Y tế] Câu phức 6 (unless)", en: "You should not stop taking prescribed medication early unless your doctor advises you to do so.", s: "You / your doctor", v: "should not stop taking / advises", adv: "unless (trừ khi), early (sớm)", vocab: "medication: thuốc điều trị, advise: khuyên/chỉ định", model: "Bạn không nên ngừng uống thuốc được kê đơn sớm trừ khi bác sĩ khuyên bạn làm như vậy.", keys: ["không nên", "ngừng", "uống thuốc", "kê đơn", "sớm", "trừ khi", "bác sĩ", "khuyên"] },
+{ id: 165, topic: "health", tier: "6", label: "[Y tế] Đoạn văn 3: Uống đủ nước", en: "Drinking enough water every day is essential for keeping all body organs functioning properly. Water helps regulate body temperature, transport nutrients, and flush out toxins. Carrying a water bottle with you makes it much easier to stay hydrated throughout busy days.", s: "Drinking enough water / water / carrying a water bottle", v: "is essential / helps regulate, transport, and flush out / makes it easier", adv: "every day / throughout busy days", vocab: "organ: cơ quan nội tạng, regulate: điều hòa, flush out toxins: đào thải độc tố, hydrated: đủ nước", model: "Uống đủ nước mỗi ngày là điều thiết yếu để giữ cho tất cả các cơ quan trong cơ thể hoạt động bình thường. Nước giúp điều hòa thân nhiệt, vận chuyển chất dinh dưỡng và đào thải độc tố. Mang theo một chai nước bên mình giúp việc duy trì đủ nước suốt những ngày bận rộn trở nên dễ dàng hơn nhiều.", keys: ["uống", "đủ nước", "cơ quan", "cơ thể", "điều hòa", "nhiệt độ", "thân nhiệt", "dinh dưỡng", "độc tố", "chai nước"] },
+{ id: 166, topic: "health", tier: "6", label: "[Y tế] Đoạn văn 4: Bảo vệ thị lực", en: "Staring at digital screens for many hours can cause eye strain, dryness, and blurred vision. Eye doctors recommend following the twenty-twenty-twenty rule to rest your eyes regularly. Every twenty minutes, you should look at an object twenty feet away for at least twenty seconds.", s: "Staring at digital screens / eye doctors / you", v: "can cause eye strain / recommend following / should look at", adv: "for many hours / every twenty minutes / for twenty seconds", vocab: "eye strain: mỏi mắt, blurred vision: mờ mắt, rule: quy tắc", model: "Nhìn chằm chằm vào màn hình kỹ thuật số trong nhiều giờ có thể gây mỏi mắt, khô mắt và mờ mắt. Các bác sĩ nhãn khoa khuyên nên tuân theo quy tắc 20-20-20 để mắt được nghỉ ngơi thường xuyên. Cứ sau hai mươi phút, bạn nên nhìn vào một vật cách xa hai mươi feet trong ít nhất hai mươi giây.", keys: ["nhìn", "màn hình", "mỏi mắt", "khô mắt", "mờ mắt", "bác sĩ", "quy tắc", "nghỉ ngơi", "hai mươi phút", "hai mươi giây"] },
+{ id: 167, topic: "health", tier: "6", label: "[Y tế] Đoạn văn 5: Sơ cứu cơ bản", en: "Knowing basic first aid skills can save lives during unexpected accidents at home or work. For minor burns, you should immediately cool the area under running tap water for ten minutes. Never apply ice or butter directly to a burn because it can damage the skin tissue further.", s: "Knowing basic first aid / you / applying ice or butter", v: "can save lives / should cool / can damage tissue", adv: "during unexpected accidents / under running tap water / directly to a burn", vocab: "minor burn: bỏng nhẹ, running tap water: nước máy đang chảy, skin tissue: mô da", model: "Biết các kỹ năng sơ cứu cơ bản có thể cứu sống mạng người trong những tai nạn bất ngờ ở nhà hoặc nơi làm việc. Đối với vết bỏng nhẹ, bạn nên lập tức làm mát vùng da dưới vòi nước máy đang chảy trong mười phút. Không bao giờ chườm đá hoặc bôi bơ trực tiếp lên vết bỏng vì nó có thể làm tổn thương mô da nặng hơn.", keys: ["sơ cứu", "cứu sống", "tai nạn", "bỏng", "làm mát", "nước", "mười phút", "không", "đá", "bơ", "tổn thương", "da"] },
+{ id: 168, topic: "health", tier: "6", label: "[Y tế] Đoạn văn 6: Giấc ngủ chất lượng", en: "Getting seven to eight hours of quality sleep each night allows your brain and body to recharge. Going to bed at the same time every evening helps regulate your internal body clock. Keeping your bedroom dark, quiet, and cool also promotes deeper and more restorative sleep.", s: "Getting quality sleep / going to bed / keeping your bedroom dark", v: "allows to recharge / helps regulate / promotes deeper sleep", adv: "each night / at the same time / dark, quiet, and cool", vocab: "recharge: nạp lại năng lượng, internal body clock: đồng hồ sinh học, restorative: phục hồi", model: "Ngủ đủ bảy đến tám tiếng chất lượng mỗi đêm cho phép não bộ và cơ thể nạp lại năng lượng. Đi ngủ vào cùng một khung giờ mỗi tối giúp điều hòa đồng hồ sinh học bên trong cơ thể. Giữ phòng ngủ tối, yên tĩnh và mát mẻ cũng thúc đẩy giấc ngủ sâu và phục hồi tốt hơn.", keys: ["ngủ", "bảy", "tám", "não", "cơ thể", "năng lượng", "đi ngủ", "đồng hồ sinh học", "phòng ngủ", "tối", "yên tĩnh", "mát mẻ", "giấc ngủ sâu"] },
+// ================= BỔ SUNG CHỦ ĐỀ 5: CÔNG NGHỆ (+24 CÂU = 36 CÂU) =================
+{ id: 169, topic: "tech", tier: "1", label: "[Công nghệ] Câu đơn 3", en: "Engineers tested the prototype.", s: "Engineers (Các kỹ sư)", v: "tested (đã thử nghiệm)", adv: "the prototype (nguyên mẫu)", vocab: "prototype: nguyên mẫu/bản thử nghiệm", model: "Các kỹ sư đã thử nghiệm bản nguyên mẫu.", keys: ["kỹ sư", "thử nghiệm", "kiểm tra", "nguyên mẫu"] },
+{ id: 170, topic: "tech", tier: "1", label: "[Công nghệ] Câu đơn 4", en: "The system updated automatically.", s: "The system (Hệ thống)", v: "updated (đã cập nhật)", adv: "automatically (tự động)", vocab: "update: cập nhật, automatically: tự động", model: "Hệ thống đã tự động cập nhật.", keys: ["hệ thống", "cập nhật", "tự động"] },
+{ id: 171, topic: "tech", tier: "1", label: "[Công nghệ] Câu đơn 5", en: "Robots assemble modern cars.", s: "Robots (Người máy/Rô-bốt)", v: "assemble (lắp ráp)", adv: "modern cars (ô tô hiện đại)", vocab: "assemble: lắp ráp", model: "Rô-bốt lắp ráp những chiếc ô tô hiện đại.", keys: ["rô-bốt", "robot", "người máy", "lắp ráp", "ô tô", "xe hơi"] },
+{ id: 172, topic: "tech", tier: "1", label: "[Công nghệ] Câu đơn 6", en: "She downloaded the application.", s: "She (Cô ấy)", v: "downloaded (đã tải xuống)", adv: "the application (ứng dụng)", vocab: "download: tải xuống, application: ứng dụng", model: "Cô ấy đã tải ứng dụng xuống.", keys: ["cô ấy", "tải", "ứng dụng", "app"] },
+{ id: 173, topic: "tech", tier: "2", label: "[Công nghệ] Câu đơn mở rộng S (2)", en: "Advanced wireless sensors inside the factory monitor machine temperatures.", s: "Advanced wireless sensors inside the factory (Các cảm biến không dây tiên tiến bên trong nhà máy)", v: "monitor (giám sát/theo dõi)", adv: "machine temperatures (nhiệt độ máy móc)", vocab: "wireless sensor: cảm biến không dây, monitor: giám sát", model: "Các cảm biến không dây tiên tiến bên trong nhà máy giám sát nhiệt độ của máy móc.", keys: ["cảm biến", "không dây", "nhà máy", "giám sát", "theo dõi", "nhiệt độ", "máy"] },
+{ id: 174, topic: "tech", tier: "2", label: "[Công nghệ] Câu đơn mở rộng V (1)", en: "Modern search engines instantly index and rank billions of web pages.", s: "Modern search engines (Các công cụ tìm kiếm hiện đại)", v: "instantly index and rank (lập chỉ mục và xếp hạng tức thì)", adv: "billions of web pages (hàng tỷ trang web)", vocab: "search engine: công cụ tìm kiếm, index: lập chỉ mục, rank: xếp hạng", model: "Các công cụ tìm kiếm hiện đại lập chỉ mục và xếp hạng hàng tỷ trang web ngay lập tức.", keys: ["công cụ tìm kiếm", "lập chỉ mục", "xếp hạng", "tỷ", "trang web"] },
+{ id: 175, topic: "tech", tier: "2", label: "[Công nghệ] Câu đơn mở rộng V (2)", en: "Encryption software securely protects and hides confidential messages.", s: "Encryption software (Phần mềm mã hóa)", v: "securely protects and hides (bảo vệ và ẩn an toàn)", adv: "confidential messages (các tin nhắn mật)", vocab: "encryption: mã hóa, confidential: bí mật/tuyệt mật", model: "Phần mềm mã hóa bảo vệ và ẩn các tin nhắn mật một cách an toàn.", keys: ["phần mềm", "mã hóa", "bảo vệ", "ẩn", "tin nhắn", "mật"] },
+{ id: 176, topic: "tech", tier: "2", label: "[Công nghệ] Câu đơn mở rộng Adv (2)", en: "The satellite transmits high-resolution weather images directly to earth stations every hour.", s: "The satellite (Vệ tinh)", v: "transmits (truyền tải)", adv: "high-resolution weather images + directly + to earth stations + every hour", vocab: "satellite: vệ tinh, transmit: truyền tín hiệu, high-resolution: độ phân giải cao", model: "Vệ tinh truyền các hình ảnh thời tiết có độ phân giải cao trực tiếp về các trạm mặt đất mỗi giờ.", keys: ["vệ tinh", "truyền", "hình ảnh", "thời tiết", "độ phân giải cao", "trạm", "mỗi giờ"] },
+{ id: 177, topic: "tech", tier: "3", label: "[Công nghệ] Câu kép 3 (and)", en: "Plug in the cable, and press the power button.", s: "(You) / (You)", v: "Plug in / press", adv: "and (và)", vocab: "plug in: cắm vào, cable: dây cáp, power button: nút nguồn", model: "Hãy cắm dây cáp vào và nhấn nút nguồn.", keys: ["cắm", "dây", "cáp", "và", "nhấn", "bấm", "nút nguồn"] },
+{ id: 178, topic: "tech", tier: "3", label: "[Công nghệ] Câu kép 4 (so)", en: "The hard drive was full, so I deleted old videos.", s: "The hard drive / I", v: "was full / deleted", adv: "so (vì vậy)", vocab: "hard drive: ổ cứng, delete: xóa", model: "Ổ cứng đã đầy, vì vậy tôi đã xóa các video cũ.", keys: ["ổ cứng", "đầy", "vì vậy", "xóa", "video", "cũ"] },
+{ id: 179, topic: "tech", tier: "3", label: "[Công nghệ] Câu kép 5 (but)", en: "The app is free to download, but premium features cost money.", s: "The app / premium features", v: "is free / cost money", adv: "but (nhưng)", vocab: "premium feature: tính năng cao cấp", model: "Ứng dụng này miễn phí tải về, nhưng các tính năng cao cấp thì tốn phí.", keys: ["ứng dụng", "app", "miễn phí", "tải", "nhưng", "tính năng", "cao cấp", "tốn", "trả phí", "tiền"] },
+{ id: 180, topic: "tech", tier: "3", label: "[Công nghệ] Câu kép 6 (or)", en: "Restart your router, or contact your internet provider.", s: "(You) / (You)", v: "Restart / contact", adv: "or (hoặc)", vocab: "restart: khởi động lại, internet provider: nhà cung cấp dịch vụ mạng", model: "Hãy khởi động lại bộ định tuyến của bạn, hoặc liên hệ với nhà cung cấp dịch vụ mạng.", keys: ["khởi động lại", "router", "bộ định tuyến", "hoặc", "liên hệ", "nhà cung cấp", "mạng", "internet"] },
+{ id: 181, topic: "tech", tier: "4", label: "[Công nghệ] Câu kép mở rộng S (2)", en: "A critical software bug crashed the mobile app, so the engineering team released an emergency patch.", s: "A critical software bug / the engineering team", v: "crashed / released", adv: "the mobile app / an emergency patch", vocab: "critical bug: lỗi nghiêm trọng, release: phát hành, emergency patch: bản vá khẩn cấp", model: "Một lỗi phần mềm nghiêm trọng đã làm sập ứng dụng di động, vì vậy đội ngũ kỹ thuật đã phát hành một bản vá khẩn cấp.", keys: ["lỗi", "phần mềm", "nghiêm trọng", "sập", "ứng dụng", "vì vậy", "kỹ thuật", "phát hành", "bản vá", "khẩn cấp"] },
+{ id: 182, topic: "tech", tier: "4", label: "[Công nghệ] Câu kép mở rộng V (1)", en: "The graphic designer smoothly edited the 3D animation, and the sound engineer mixed the background music.", s: "The graphic designer / the sound engineer", v: "smoothly edited / mixed", adv: "the 3D animation / the background music", vocab: "graphic designer: nhà thiết kế đồ họa, 3D animation: hoạt họa 3D, mix: hòa âm/phối nhạc", model: "Nhà thiết kế đồ họa đã chỉnh sửa mượt mà đoạn hoạt họa 3D, và kỹ sư âm thanh đã hòa âm phần nhạc nền.", keys: ["thiết kế đồ họa", "chỉnh sửa", "3d", "hoạt họa", "âm thanh", "hòa âm", "phối", "nhạc nền"] },
+{ id: 183, topic: "tech", tier: "4", label: "[Công nghệ] Câu kép mở rộng V (2)", en: "Automated drones quickly scanned the agricultural fields, and the computer software generated detailed crop maps.", s: "Automated drones / the computer software", v: "quickly scanned / generated", adv: "the agricultural fields / detailed crop maps", vocab: "drone: máy bay không người lái, scan: quét, crop map: bản đồ cây trồng", model: "Các máy bay không người lái tự động đã quét nhanh các cánh đồng nông nghiệp, và phần mềm máy tính đã tạo ra các bản đồ cây trồng chi tiết.", keys: ["máy bay không người lái", "drone", "tự động", "quét", "cánh đồng", "nông nghiệp", "phần mềm", "tạo", "bản đồ", "cây trồng"] },
+{ id: 184, topic: "tech", tier: "4", label: "[Công nghệ] Câu kép mở rộng Adv (2)", en: "Yesterday afternoon our data center upgraded its main servers, and internet speeds increased dramatically across the network.", s: "Our data center / internet speeds", v: "upgraded / increased", adv: "Yesterday afternoon / dramatically + across the network", vocab: "data center: trung tâm dữ liệu, upgrade: nâng cấp, dramatically: đáng kể/mạnh mẽ", model: "Chiều hôm qua trung tâm dữ liệu của chúng tôi đã nâng cấp các máy chủ chính, và tốc độ internet đã tăng lên đáng kể trên toàn mạng lưới.", keys: ["chiều hôm qua", "trung tâm dữ liệu", "nâng cấp", "máy chủ", "tốc độ", "internet", "mạng", "tăng"] },
+{ id: 185, topic: "tech", tier: "5", label: "[Công nghệ] Câu phức 3 (although)", en: "Although voice assistants understand natural speech well, they sometimes struggle with heavy regional accents.", s: "Voice assistants / they", v: "understand / struggle", adv: "Although (Mặc dù), with heavy regional accents", vocab: "voice assistant: trợ lý ảo giọng nói, regional accent: giọng vùng miền", model: "Mặc dù các trợ lý ảo giọng nói hiểu khá tốt lời nói tự nhiên, nhưng đôi khi chúng gặp khó khăn với giọng vùng miền nặng.", keys: ["mặc dù", "trợ lý ảo", "giọng nói", "hiểu", "tự nhiên", "khó khăn", "vùng miền"] },
+{ id: 186, topic: "tech", tier: "5", label: "[Công nghệ] Câu phức 4 (If)", en: "If you connect your laptop to public Wi-Fi networks, you should use a VPN to encrypt your traffic.", s: "If you / you", v: "connect / should use", adv: "to public Wi-Fi networks / to encrypt your traffic", vocab: "public Wi-Fi: Wi-Fi công cộng, VPN: mạng riêng ảo, traffic: lưu lượng truy cập", model: "Nếu bạn kết nối máy tính xách tay với mạng Wi-Fi công cộng, bạn nên sử dụng VPN để mã hóa lưu lượng truy cập của mình.", keys: ["nếu", "kết nối", "laptop", "máy tính", "wifi", "wi-fi", "công cộng", "nên", "vpn", "mã hóa"] },
+{ id: 187, topic: "tech", tier: "5", label: "[Công nghệ] Câu phức 5 (when)", en: "When electric vehicles become more affordable, they will gradually replace traditional gasoline cars in major cities.", s: "Electric vehicles / they", v: "become / will replace", adv: "When (Khi), gradually (dần dần), in major cities", vocab: "electric vehicle: xe điện, gasoline car: xe chạy xăng", model: "Khi xe điện trở nên phải chăng hơn, chúng sẽ dần thay thế ô tô chạy xăng truyền thống ở các thành phố lớn.", keys: ["khi", "xe điện", "phải chăng", "rẻ", "thay thế", "xe xăng", "ô tô", "thành phố lớn"] },
+{ id: 188, topic: "tech", tier: "5", label: "[Công nghệ] Câu phức 6 (who)", en: "Software engineers who master machine learning algorithms are in extremely high demand worldwide.", s: "Software engineers who master machine learning algorithms", v: "are", adv: "in extremely high demand + worldwide", vocab: "master: làm chủ/thành thạo, machine learning: học máy, in high demand: có nhu cầu cao", model: "Các kỹ sư phần mềm thành thạo thuật toán học máy đang có nhu cầu tuyển dụng cực kỳ cao trên toàn thế giới.", keys: ["kỹ sư phần mềm", "thành thạo", "làm chủ", "thuật toán", "học máy", "machine learning", "nhu cầu", "cao", "toàn thế giới"] },
+{ id: 189, topic: "tech", tier: "6", label: "[Công nghệ] Đoạn văn 3: Điện toán đám mây", en: "Cloud storage allows users to access their documents, photos, and videos from any device with an internet connection. Instead of carrying physical flash drives, teams can collaborate on the same file in real time. Automatic synchronization also ensures you never lose work if your computer crashes.", s: "Cloud storage / teams / automatic synchronization", v: "allows users to access / can collaborate / ensures you never lose", adv: "from any device / in real time / if your computer crashes", vocab: "cloud storage: lưu trữ đám mây, collaborate: cộng tác, in real time: theo thời gian thực, synchronization: đồng bộ hóa", model: "Lưu trữ đám mây cho phép người dùng truy cập tài liệu, ảnh và video của họ từ bất kỳ thiết bị nào có kết nối internet. Thay vì mang theo ổ đĩa flash vật lý, các nhóm có thể cộng tác trên cùng một tệp theo thời gian thực. Tính năng đồng bộ hóa tự động cũng đảm bảo bạn không bao giờ mất dữ liệu làm việc nếu máy tính gặp sự cố.", keys: ["lưu trữ đám mây", "truy cập", "tài liệu", "thiết bị", "internet", "ổ đĩa", "usb", "cộng tác", "thời gian thực", "đồng bộ", "không", "mất", "máy tính"] },
+{ id: 190, topic: "tech", tier: "6", label: "[Công nghệ] Đoạn văn 4: Trí tuệ nhân tạo", en: "Artificial intelligence is rapidly transforming industries ranging from healthcare to customer service. AI chatbots can answer routine customer inquiries twenty-four hours a day without getting tired. However, human supervision remains essential to ensure accuracy, fairness, and ethical decision-making.", s: "Artificial intelligence / AI chatbots / human supervision", v: "is transforming / can answer / remains essential", adv: "from healthcare to customer service / twenty-four hours a day / to ensure accuracy", vocab: "routine inquiry: câu hỏi thường gặp, supervision: sự giám sát, ethical: có đạo đức", model: "Trí tuệ nhân tạo đang nhanh chóng chuyển đổi các ngành công nghiệp từ chăm sóc sức khỏe đến dịch vụ khách hàng. Các chatbot AI có thể trả lời các câu hỏi thường gặp của khách hàng hai mươi bốn giờ mỗi ngày mà không biết mệt mỏi. Tuy nhiên, sự giám sát của con người vẫn là yếu tố thiết yếu để đảm bảo tính chính xác, công bằng và việc ra quyết định có đạo đức.", keys: ["trí tuệ nhân tạo", "ai", "chuyển đổi", "chăm sóc sức khỏe", "khách hàng", "chatbot", "trả lời", "24", "hai mươi bốn", "giám sát", "con người", "chính xác", "công bằng", "đạo đức"] },
+{ id: 191, topic: "tech", tier: "6", label: "[Công nghệ] Đoạn văn 5: Thực tế ảo", en: "Virtual reality headsets immerse users in realistic three-dimensional digital environments. Beyond gaming and entertainment, VR technology is now widely used for medical training and flight simulation. Practicing complex procedures in a safe virtual world helps trainees build confidence before real-life operations.", s: "Virtual reality headsets / VR technology / practicing complex procedures", v: "immerse users / is widely used / helps build confidence", adv: "in 3D environments / for medical training / in a safe virtual world", vocab: "virtual reality (VR): thực tế ảo, immerse: đắm chìm, flight simulation: mô phỏng bay, trainee: học viên", model: "Kính thực tế ảo đưa người dùng đắm chìm vào các môi trường kỹ thuật số ba chiều chân thực. Ngoài trò chơi và giải trí, công nghệ VR hiện được sử dụng rộng rãi trong đào tạo y khoa và mô phỏng bay. Thực hành các quy trình phức tạp trong một thế giới ảo an toàn giúp học viên xây dựng sự tự tin trước khi thực hiện ngoài đời thực.", keys: ["thực tế ảo", "vr", "kính", "ba chiều", "3d", "trò chơi", "giải trí", "đào tạo", "y khoa", "mô phỏng", "thực hành", "tự tin", "đời thực"] },
+{ id: 192, topic: "tech", tier: "6", label: "[Công nghệ] Đoạn văn 6: Công nghệ xanh", en: "Clean energy technologies are playing a crucial role in reducing global carbon emissions. Modern solar panels and wind turbines have become much more efficient and affordable over the past decade. Combining renewable power with smart grid systems helps countries achieve sustainable energy independence.", s: "Clean energy technologies / modern solar panels / combining renewable power", v: "are playing a role / have become efficient / helps achieve independence", adv: "in reducing emissions / over the past decade / with smart grid systems", vocab: "carbon emission: khí thải carbon, solar panel: tấm pin mặt trời, smart grid: lưới điện thông minh", model: "Các công nghệ năng lượng sạch đang đóng vai trò quan trọng trong việc giảm lượng khí thải carbon toàn cầu. Các tấm pin mặt trời và tua-bin gió hiện đại đã trở nên hiệu quả và có giá cả phải chăng hơn nhiều trong thập kỷ qua. Kết hợp năng lượng tái tạo với hệ thống lưới điện thông minh giúp các quốc gia đạt được sự độc lập về năng lượng bền vững.", keys: ["năng lượng sạch", "giảm", "khí thải", "carbon", "pin mặt trời", "gió", "hiệu quả", "năng lượng tái tạo", "lưới điện thông minh", "độc lập", "bền vững"] },
+// ================= BỔ SUNG CHỦ ĐỀ 6: THƯƠNG MẠI (+24 CÂU = 36 CÂU) =================
+{ id: 193, topic: "business", tier: "1", label: "[Thương mại] Câu đơn 3", en: "Consumers demand high quality.", s: "Consumers (Người tiêu dùng)", v: "demand (đòi hỏi/yêu cầu)", adv: "high quality (chất lượng cao)", vocab: "consumer: người tiêu dùng, demand: yêu cầu/đòi hỏi", model: "Người tiêu dùng đòi hỏi chất lượng cao.", keys: ["người tiêu dùng", "khách hàng", "đòi hỏi", "yêu cầu", "chất lượng cao"] },
+{ id: 194, topic: "business", tier: "1", label: "[Thương mại] Câu đơn 4", en: "The bank approved the loan.", s: "The bank (Ngân hàng)", v: "approved (đã phê duyệt)", adv: "the loan (khoản vay)", vocab: "loan: khoản vay", model: "Ngân hàng đã phê duyệt khoản vay.", keys: ["ngân hàng", "duyệt", "phê duyệt", "khoản vay", "vay"] },
+{ id: 195, topic: "business", tier: "1", label: "[Thương mại] Câu đơn 5", en: "Retailers lowered winter prices.", s: "Retailers (Các nhà bán lẻ)", v: "lowered (đã hạ/giảm)", adv: "winter prices (giá hàng mùa đông)", vocab: "retailer: nhà bán lẻ, lower: hạ thấp/giảm xuống", model: "Các nhà bán lẻ đã giảm giá hàng mùa đông.", keys: ["nhà bán lẻ", "bán lẻ", "giảm", "hạ", "giá", "mùa đông"] },
+{ id: 196, topic: "business", tier: "1", label: "[Thương mại] Câu đơn 6", en: "We negotiated better terms.", s: "We (Chúng tôi)", v: "negotiated (đã đàm phán)", adv: "better terms (các điều khoản tốt hơn)", vocab: "negotiate: đàm phán/thương lượng, terms: điều khoản", model: "Chúng tôi đã đàm phán được các điều khoản tốt hơn.", keys: ["chúng tôi", "đàm phán", "thương lượng", "điều khoản", "tốt hơn"] },
+{ id: 197, topic: "business", tier: "2", label: "[Thương mại] Câu đơn mở rộng S (2)", en: "Domestic agricultural exporters in the Mekong Delta ship fresh tropical fruits.", s: "Domestic agricultural exporters in the Mekong Delta (Các nhà xuất khẩu nông sản trong nước ở Đồng bằng sông Cửu Long)", v: "ship (vận chuyển/xuất khẩu)", adv: "fresh tropical fruits (trái cây nhiệt đới tươi)", vocab: "agricultural exporter: nhà xuất khẩu nông sản, Mekong Delta: Đồng bằng sông Cửu Long, tropical fruit: trái cây nhiệt đới", model: "Các nhà xuất khẩu nông sản trong nước ở Đồng bằng sông Cửu Long vận chuyển trái cây nhiệt đới tươi.", keys: ["xuất khẩu", "nông sản", "đồng bằng sông cửu long", "vận chuyển", "trái cây", "nhiệt đới"] },
+{ id: 198, topic: "business", tier: "2", label: "[Thương mại] Câu đơn mở rộng V (1)", en: "The purchasing manager carefully evaluates and selects reliable raw material suppliers.", s: "The purchasing manager (Trưởng phòng thu mua)", v: "carefully evaluates and selects (cẩn thận đánh giá và lựa chọn)", adv: "reliable raw material suppliers (các nhà cung cấp nguyên liệu thô đáng tin cậy)", vocab: "purchasing manager: trưởng phòng thu mua, evaluate: đánh giá, reliable: đáng tin cậy", model: "Trưởng phòng thu mua cẩn thận đánh giá và lựa chọn các nhà cung cấp nguyên liệu thô đáng tin cậy.", keys: ["thu mua", "mua hàng", "đánh giá", "lựa chọn", "chọn", "nhà cung cấp", "nguyên liệu", "tin cậy"] },
+{ id: 199, topic: "business", tier: "2", label: "[Thương mại] Câu đơn mở rộng V (2)", en: "International trade agreements significantly reduce and eliminate import tariffs.", s: "International trade agreements (Các hiệp định thương mại quốc tế)", v: "significantly reduce and eliminate (cắt giảm và xóa bỏ đáng kể)", adv: "import tariffs (thuế nhập khẩu)", vocab: "trade agreement: hiệp định thương mại, eliminate: xóa bỏ, import tariff: thuế nhập khẩu", model: "Các hiệp định thương mại quốc tế cắt giảm và xóa bỏ đáng kể thuế nhập khẩu.", keys: ["hiệp định", "thương mại", "quốc tế", "giảm", "xóa bỏ", "thuế nhập khẩu"] },
+{ id: 200, topic: "business", tier: "2", label: "[Thương mại] Câu đơn mở rộng Adv (2)", en: "The logistics company dispatches cargo containers smoothly from the seaport every morning.", s: "The logistics company (Công ty hậu cần/vận tải)", v: "dispatches (điều phối/gửi đi)", adv: "cargo containers + smoothly + from the seaport + every morning", vocab: "dispatch: gửi đi/điều phối, cargo container: công-ten-nơ hàng hóa, seaport: cảng biển", model: "Công ty vận tải điều phối các công-ten-nơ hàng hóa suôn sẻ từ cảng biển vào mỗi buổi sáng.", keys: ["công ty", "vận tải", "hậu cần", "điều phối", "container", "công-ten-nơ", "hàng", "cảng biển", "buổi sáng"] },
+{ id: 201, topic: "business", tier: "3", label: "[Thương mại] Câu kép 3 (and)", en: "Demand surged rapidly, and warehouse inventory ran low.", s: "Demand / warehouse inventory", v: "surged rapidly / ran low", adv: "and (và)", vocab: "surge: tăng vọt, inventory: hàng tồn kho, run low: cạn dần/sắp hết", model: "Nhu cầu tăng vọt nhanh chóng, và hàng tồn kho trong kho sắp cạn.", keys: ["nhu cầu", "tăng", "nhanh", "và", "hàng tồn kho", "tồn kho", "sắp hết", "cạn"] },
+{ id: 202, topic: "business", tier: "3", label: "[Thương mại] Câu kép 4 (so)", en: "The contract contained ambiguous clauses, so we requested revisions.", s: "The contract / we", v: "contained / requested", adv: "so (vì vậy)", vocab: "ambiguous: mơ hồ/không rõ ràng, clause: điều khoản, revision: sự chỉnh sửa", model: "Hợp đồng có chứa các điều khoản mơ hồ, vì vậy chúng tôi đã yêu cầu chỉnh sửa.", keys: ["hợp đồng", "điều khoản", "mơ hồ", "không rõ", "vì vậy", "yêu cầu", "chỉnh sửa", "sửa"] },
+{ id: 203, topic: "business", tier: "3", label: "[Thương mại] Câu kép 5 (but)", en: "Advertising costs were high, but brand awareness doubled.", s: "Advertising costs / brand awareness", v: "were high / doubled", adv: "but (nhưng)", vocab: "advertising cost: chi phí quảng cáo, brand awareness: nhận diện thương hiệu, double: tăng gấp đôi", model: "Chi phí quảng cáo cao, nhưng mức độ nhận diện thương hiệu đã tăng gấp đôi.", keys: ["chi phí", "quảng cáo", "cao", "nhưng", "nhận diện thương hiệu", "thương hiệu", "gấp đôi"] },
+{ id: 204, topic: "business", tier: "3", label: "[Thương mại] Câu kép 6 (yet)", en: "Competition in the market is fierce, yet our startup continues growing.", s: "Competition / our startup", v: "is fierce / continues growing", adv: "yet (tuy nhiên/nhưng)", vocab: "competition: sự cạnh tranh, fierce: khốc liệt/gay gắt", model: "Sự cạnh tranh trên thị trường rất khốc liệt, nhưng công ty khởi nghiệp của chúng tôi vẫn tiếp tục phát triển.", keys: ["cạnh tranh", "thị trường", "khốc liệt", "gay gắt", "nhưng", "tuy nhiên", "khởi nghiệp", "startup", "phát triển", "tăng trưởng"] },
+{ id: 205, topic: "business", tier: "4", label: "[Thương mại] Câu kép mở rộng S (2)", en: "Strict environmental regulations came into effect, so manufacturing plants invested heavily in waste treatment systems.", s: "Strict environmental regulations / manufacturing plants", v: "came into effect / invested heavily", adv: "in waste treatment systems", vocab: "come into effect: có hiệu lực, manufacturing plant: nhà máy sản xuất, waste treatment: xử lý chất thải", model: "Các quy định môi trường nghiêm ngặt đã có hiệu lực, vì vậy các nhà máy sản xuất đã đầu tư mạnh vào hệ thống xử lý chất thải.", keys: ["quy định", "môi trường", "nghiêm ngặt", "hiệu lực", "vì vậy", "nhà máy", "đầu tư", "xử lý chất thải"] },
+{ id: 206, topic: "business", tier: "4", label: "[Thương mại] Câu kép mở rộng V (1)", en: "The market research agency thoroughly surveyed target consumers, and the product team redesigned the packaging.", s: "The market research agency / the product team", v: "thoroughly surveyed / redesigned", adv: "target consumers / the packaging", vocab: "market research agency: công ty nghiên cứu thị trường, survey: khảo sát, target consumer: người tiêu dùng mục tiêu", model: "Công ty nghiên cứu thị trường đã khảo sát kỹ lưỡng người tiêu dùng mục tiêu, và đội ngũ sản phẩm đã thiết kế lại bao bì.", keys: ["nghiên cứu thị trường", "khảo sát", "người tiêu dùng", "khách hàng", "sản phẩm", "thiết kế lại", "bao bì"] },
+{ id: 207, topic: "business", tier: "4", label: "[Thương mại] Câu kép mở rộng V (2)", en: "The distributor promptly restocked popular items, and retail stores launched weekend flash sales.", s: "The distributor / retail stores", v: "promptly restocked / launched", adv: "popular items / weekend flash sales", vocab: "distributor: nhà phân phối, restock: nhập thêm hàng, flash sale: giảm giá chớp nhoáng", model: "Nhà phân phối đã nhanh chóng nhập thêm các mặt hàng bán chạy, và các cửa hàng bán lẻ đã tung ra chương trình giảm giá chớp nhoáng cuối tuần.", keys: ["nhà phân phối", "nhập", "hàng", "bán lẻ", "cửa hàng", "giảm giá", "cuối tuần"] },
+{ id: 208, topic: "business", tier: "4", label: "[Thương mại] Câu kép mở rộng Adv (2)", en: "Last week our export team signed a multi-year supply contract in Singapore, and the first shipment will depart next Monday.", s: "Our export team / the first shipment", v: "signed / will depart", adv: "Last week + in Singapore / next Monday", vocab: "multi-year: nhiều năm, supply contract: hợp đồng cung ứng", model: "Tuần trước đội ngũ xuất khẩu của chúng tôi đã ký một hợp đồng cung ứng nhiều năm tại Singapore, và lô hàng đầu tiên sẽ khởi hành vào thứ Hai tới.", keys: ["tuần trước", "xuất khẩu", "ký", "hợp đồng", "cung ứng", "singapore", "lô hàng", "khởi hành", "thứ hai"] },
+{ id: 209, topic: "business", tier: "5", label: "[Thương mại] Câu phức 3 (although)", en: "Although online shopping continues expanding rapidly, physical stores still attract customers who value personal service.", s: "Online shopping / physical stores", v: "continues expanding / attract", adv: "Although (Mặc dù), rapidly (nhanh chóng)", vocab: "physical store: cửa hàng vật lý/truyền thống, value: coi trọng", model: "Mặc dù mua sắm trực tuyến tiếp tục mở rộng nhanh chóng, các cửa hàng truyền thống vẫn thu hút những khách hàng coi trọng dịch vụ trực tiếp.", keys: ["mặc dù", "mua sắm trực tuyến", "online", "mở rộng", "cửa hàng", "truyền thống", "thu hút", "khách hàng", "dịch vụ"] },
+{ id: 210, topic: "business", tier: "5", label: "[Thương mại] Câu phức 4 (which)", en: "The new customer loyalty program which rewards repeat buyers has significantly boosted our retention rate.", s: "The new customer loyalty program which rewards repeat buyers", v: "has significantly boosted", adv: "our retention rate", vocab: "loyalty program: chương trình khách hàng thân thiết, repeat buyer: người mua quay lại, retention rate: tỷ lệ giữ chân khách hàng", model: "Chương trình khách hàng thân thiết mới thưởng cho những người mua quay lại đã thúc đẩy đáng kể tỷ lệ giữ chân khách hàng của chúng tôi.", keys: ["khách hàng thân thiết", "thưởng", "mua", "thúc đẩy", "tăng", "tỷ lệ", "giữ chân"] },
+{ id: 211, topic: "business", tier: "5", label: "[Thương mại] Câu phức 5 (when)", en: "When companies enter emerging markets, they must adapt their pricing strategies to local purchasing power.", s: "Companies / they", v: "enter / must adapt", adv: "When (Khi), to local purchasing power", vocab: "emerging market: thị trường mới nổi, pricing strategy: chiến lược định giá, purchasing power: sức mua", model: "Khi các công ty thâm nhập vào các thị trường mới nổi, họ phải điều chỉnh chiến lược định giá cho phù hợp với sức mua tại địa phương.", keys: ["khi", "công ty", "thâm nhập", "thị trường", "mới nổi", "điều chỉnh", "chiến lược", "giá", "sức mua", "địa phương"] },
+{ id: 212, topic: "business", tier: "5", label: "[Thương mại] Câu phức 6 (unless)", en: "Small businesses cannot survive long-term competition unless they continuously innovate their products and services.", s: "Small businesses / they", v: "cannot survive / continuously innovate", adv: "unless (trừ khi), long-term competition", vocab: "survive: tồn tại/trụ vững, continuously: liên tục, innovate: đổi mới", model: "Các doanh nghiệp nhỏ không thể trụ vững trước sự cạnh tranh dài hạn trừ khi họ liên tục đổi mới sản phẩm và dịch vụ của mình.", keys: ["doanh nghiệp nhỏ", "không thể", "tồn tại", "trụ vững", "cạnh tranh", "trừ khi", "liên tục", "đổi mới", "sản phẩm", "dịch vụ"] },
+{ id: 213, topic: "business", tier: "6", label: "[Thương mại] Đoạn văn 3: Thương hiệu xanh", en: "Modern consumers increasingly prefer purchasing products from environmentally responsible brands. Companies that use recyclable packaging and ethical labor practices earn stronger customer trust. As a result, sustainability has shifted from a marketing trend to a core business strategy.", s: "Modern consumers / companies / sustainability", v: "prefer purchasing / earn customer trust / has shifted", adv: "from environmentally responsible brands / from a trend to a core strategy", vocab: "recyclable packaging: bao bì có thể tái chế, ethical labor: lao động có đạo đức, sustainability: tính bền vững", model: "Người tiêu dùng hiện đại ngày càng thích mua sản phẩm từ các thương hiệu có trách nhiệm với môi trường. Những công ty sử dụng bao bì có thể tái chế và thực hành lao động có đạo đức sẽ giành được niềm tin vững chắc hơn từ khách hàng. Nhờ đó, tính bền vững đã chuyển từ một xu hướng tiếp thị thành chiến lược kinh doanh cốt lõi.", keys: ["người tiêu dùng", "mua", "thương hiệu", "môi trường", "bao bì", "tái chế", "lao động", "niềm tin", "khách hàng", "bền vững", "xu hướng", "chiến lược", "kinh doanh"] },
+{ id: 214, topic: "business", tier: "6", label: "[Thương mại] Đoạn văn 4: Đàm phán kinh doanh", en: "Successful business negotiations focus on creating mutual value rather than defeating the other party. Before entering a meeting, you should thoroughly research market benchmarks and clearly define your bottom line. Active listening and calm communication often lead to profitable long-term partnerships.", s: "Successful business negotiations / you / active listening and calm communication", v: "focus on creating value / should research and define / lead to partnerships", adv: "rather than defeating / before entering a meeting / long-term", vocab: "mutual value: giá trị đôi bên cùng có lợi, benchmark: chuẩn mực/mức tham chiếu, bottom line: giới hạn cuối cùng/mấu chốt", model: "Các cuộc đàm phán kinh doanh thành công tập trung vào việc tạo ra giá trị đôi bên cùng có lợi thay vì đánh bại đối phương. Trước khi bước vào cuộc họp, bạn nên nghiên cứu kỹ các mức tham chiếu của thị trường và xác định rõ giới hạn cuối cùng của mình. Lắng nghe tích cực và giao tiếp điềm tĩnh thường dẫn đến các mối quan hệ đối tác lâu dài sinh lời.", keys: ["đàm phán", "kinh doanh", "giá trị", "cùng có lợi", "cuộc họp", "nghiên cứu", "thị trường", "giới hạn", "lắng nghe", "giao tiếp", "đối tác", "lâu dài"] },
+{ id: 215, topic: "business", tier: "6", label: "[Thương mại] Đoạn văn 5: Quản lý tài chính", en: "Healthy cash flow management is the lifeblood of every growing enterprise. Even profitable companies can face bankruptcy if they fail to collect overdue invoices on time. Using automated accounting software helps business owners track expenses accurately and forecast future revenue.", s: "Healthy cash flow management / profitable companies / using automated accounting software", v: "is the lifeblood / can face bankruptcy / helps track and forecast", adv: "of every enterprise / if they fail to collect / accurately", vocab: "cash flow: dòng tiền, lifeblood: mạch máu/nguồn sống, bankruptcy: phá sản, overdue invoice: hóa đơn quá hạn", model: "Quản lý dòng tiền lành mạnh là mạch máu của mọi doanh nghiệp đang phát triển. Ngay cả những công ty có lãi cũng có thể đối mặt với nguy cơ phá sản nếu không thu hồi các hóa đơn quá hạn đúng lúc. Sử dụng phần mềm kế toán tự động giúp chủ doanh nghiệp theo dõi chi phí chính xác và dự báo doanh thu trong tương lai.", keys: ["dòng tiền", "mạch máu", "doanh nghiệp", "có lãi", "lợi nhuận", "phá sản", "hóa đơn", "quá hạn", "phần mềm", "kế toán", "chi phí", "dự báo", "doanh thu"] },
+{ id: 216, topic: "business", tier: "6", label: "[Thương mại] Đoạn văn 6: Thanh toán không tiền mặt", en: "Cashless payment methods such as QR codes and digital wallets are rapidly replacing traditional cash transactions. Merchants benefit from faster checkout times, reduced cash-handling errors, and automated sales records. Meanwhile, consumers enjoy greater convenience and attractive cashback rewards on daily purchases.", s: "Cashless payment methods / merchants / consumers", v: "are replacing transactions / benefit from / enjoy convenience and rewards", adv: "rapidly / on daily purchases", vocab: "cashless payment: thanh toán không tiền mặt, digital wallet: ví điện tử, merchant: người bán/cửa hàng, cashback: hoàn tiền", model: "Các phương thức thanh toán không dùng tiền mặt như mã QR và ví điện tử đang nhanh chóng thay thế các giao dịch tiền mặt truyền thống. Các cửa hàng được hưởng lợi từ thời gian thanh toán nhanh hơn, giảm sai sót khi xử lý tiền mặt và tự động ghi nhận doanh số. Trong khi đó, người tiêu dùng tận hưởng sự tiện lợi hơn và các ưu đãi hoàn tiền hấp dẫn cho các giao dịch mua sắm hằng ngày.", keys: ["thanh toán", "không tiền mặt", "mã qr", "ví điện tử", "thay thế", "tiền mặt", "cửa hàng", "người bán", "nhanh", "doanh số", "người tiêu dùng", "tiện lợi", "hoàn tiền"] }
+
+];
+var currentTopic = "all";
+var currentFilter = "all";
+var completedSet = {};
+var score = 0;
+var timers = {};
+var voices = [];
+function loadVoices() {
+try {
+if (!("speechSynthesis" in window)) return;
+var all = window.speechSynthesis.getVoices();
+voices = all.filter(function(v) { return v.lang && v.lang.toLowerCase().indexOf("en") === 0; });
+var sel = document.getElementById("voiceSelect");
+if (!sel) return;
+if (voices.length === 0) {
+sel.innerHTML = "";
+var defOpt = document.createElement("option");
+defOpt.textContent = "Giọng tiếng Anh mặc định";
+sel.appendChild(defOpt);
+return;
+}
+var oldVal = sel.value;
+sel.innerHTML = "";
+for (var i = 0; i < voices.length; i++) {
+var opt = document.createElement("option");
+opt.value = i;
+opt.textContent = (i + 1) + ". " + voices[i].name + " (" + voices[i].lang + ")";
+sel.appendChild(opt);
+}
+if (oldVal !== "" && voices[oldVal]) sel.value = oldVal;
+} catch (e) {}
+}
+if ("speechSynthesis" in window) {
+loadVoices();
+window.speechSynthesis.onvoiceschanged = loadVoices;
+}
+function speakLesson(idx) {
+speakEn(LESSONS[idx].en);
+}
+function speakEx(idx) {
+speakEn(EXERCISES[idx].en);
+}
+function speakEn(text) {
+try {
+if (!("speechSynthesis" in window)) {
+alert("Trình duyệt của bạn chưa hỗ trợ đọc giọng nói.");
+return;
+}
+if (voices.length === 0) loadVoices();
+window.speechSynthesis.cancel();
+var u = new SpeechSynthesisUtterance(text);
+u.lang = "en-US";
+u.rate = parseFloat(document.getElementById("rateSelect").value) || 0.95;
+var idx = document.getElementById("voiceSelect").value;
+if (idx !== "" && voices[idx]) {
+u.voice = voices[idx];
+u.lang = voices[idx].lang;
+}
+window.speechSynthesis.speak(u);
+} catch (e) {}
+}
+function stopAudio() {
+try {
+if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+} catch (e) {}
+}
+function playBell(ok) {
+try {
+var AC = window.AudioContext || window.webkitAudioContext;
+if (!AC) return;
+var ctx = new AC();
+var osc = ctx.createOscillator();
+var gain = ctx.createGain();
+osc.type = ok ? "sine" : "sawtooth";
+osc.frequency.setValueAtTime(ok ? 880 : 130, ctx.currentTime);
+if (ok) osc.frequency.exponentialRampToValueAtTime(1320, ctx.currentTime + 0.15);
+gain.gain.setValueAtTime(0.25, ctx.currentTime);
+gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
+osc.connect(gain);
+gain.connect(ctx.destination);
+osc.start();
+osc.stop(ctx.currentTime + 0.45);
+} catch (e) {}
+}
+function toggleGuide() {
+var g = document.getElementById("guideBox");
+if (g) g.classList.toggle("hidden");
+}
+function switchTab(tab) {
+var lSec = document.getElementById("sec-lessons");
+var pSec = document.getElementById("sec-practice");
+var lBtn = document.getElementById("tab-lessons");
+var pBtn = document.getElementById("tab-practice");
+if (tab === "lessons") {
+lSec.classList.remove("hidden");
+pSec.classList.add("hidden");
+lBtn.classList.add("active");
+pBtn.classList.remove("active");
+} else {
+lSec.classList.add("hidden");
+pSec.classList.remove("hidden");
+pBtn.classList.add("active");
+lBtn.classList.remove("active");
+}
+}
+function renderLessons() {
+var box = document.getElementById("sec-lessons");
+box.innerHTML = "";
+for (var i = 0; i < LESSONS.length; i++) {
+var item = LESSONS[i];
+var header = document.createElement("div");
+header.className = "tier-header";
+var h2 = document.createElement("h2");
+h2.textContent = item.tierTitle;
+var p = document.createElement("p");
+p.textContent = item.tierDesc;
+header.appendChild(h2);
+header.appendChild(p);
+box.appendChild(header);
+var card = document.createElement("div");
+card.className = "card";
+var btnSpeak = document.createElement("button");
+btnSpeak.type = "button";
+btnSpeak.className = "btn btn-speak";
+btnSpeak.textContent = "🔊 Nghe câu Tiếng Anh";
+btnSpeak.setAttribute("onclick", "speakLesson(" + i + ")");
+card.appendChild(btnSpeak);
+var enBox = document.createElement("div");
+enBox.className = "en-box";
+enBox.textContent = item.en;
+card.appendChild(enBox);
+for (var j = 0; j < item.layers.length; j++) {
+var layer = document.createElement("div");
+layer.className = "layer-item";
+layer.textContent = "• " + item.layers[j];
+card.appendChild(layer);
+}
+var viModel = document.createElement("div");
+viModel.className = "vi-model";
+viModel.textContent = "✅ Dịch chuẩn: " + item.vi;
+card.appendChild(viModel);
+box.appendChild(card);
+}
+}
+function setTopic(topic, btn) {
+currentTopic = topic;
+var btns = document.querySelectorAll(".topic-btn");
+for (var i = 0; i < btns.length; i++) btns[i].classList.remove("active");
+btn.classList.add("active");
+renderPractice();
+}
+function setFilter(tier, btn) {
+currentFilter = tier;
+var btns = document.querySelectorAll(".filter-btn");
+for (var i = 0; i < btns.length; i++) btns[i].classList.remove("active");
+btn.classList.add("active");
+renderPractice();
+}
+function renderPractice() {
+var box = document.getElementById("practiceList");
+box.innerHTML = "";
+for (var i = 0; i < EXERCISES.length; i++) {
+var ex = EXERCISES[i];
+if (currentTopic !== "all" && ex.topic !== currentTopic) continue;
+if (currentFilter !== "all" && ex.tier !== currentFilter) continue;
+var card = document.createElement("div");
+card.className = "card";
+var topRow = document.createElement("div");
+topRow.style.display = "flex";
+topRow.style.justifyContent = "space-between";
+topRow.style.alignItems = "center";
+var title = document.createElement("strong");
+title.textContent = "📌 " + ex.label;
+var badge = document.createElement("span");
+badge.id = "badge-" + ex.id;
+badge.textContent = completedSet[ex.id] ? "✅ Đã đạt" : "Chưa hoàn thành";
+topRow.appendChild(title);
+topRow.appendChild(badge);
+card.appendChild(topRow);
+var enBox = document.createElement("div");
+enBox.className = "en-box";
+enBox.textContent = ex.en;
+card.appendChild(enBox);
+var hintsGrid = document.createElement("div");
+hintsGrid.className = "hints-grid";
+var h1 = document.createElement("div");
+h1.className = "hint-box";
+h1.textContent = "Chủ ngữ (S): " + ex.s;
+var h2 = document.createElement("div");
+h2.className = "hint-box";
+h2.textContent = "Động từ (V): " + ex.v;
+var h3 = document.createElement("div");
+h3.className = "hint-box";
+h3.textContent = "Mở rộng (Adv): " + ex.adv;
+hintsGrid.appendChild(h1);
+hintsGrid.appendChild(h2);
+hintsGrid.appendChild(h3);
+card.appendChild(hintsGrid);
+var ta = document.createElement("textarea");
+ta.id = "in-" + ex.id;
+ta.rows = 2;
+ta.placeholder = "Nhập bản dịch tiếng Việt của bạn...";
+ta.setAttribute("oninput", "onType(" + ex.id + ")");
+card.appendChild(ta);
+var btnRow = document.createElement("div");
+btnRow.className = "btn-row";
+var bCheck = document.createElement("button");
+bCheck.type = "button";
+bCheck.className = "btn btn-check";
+bCheck.textContent = "✅ Chấm điểm";
+bCheck.setAttribute("onclick", "checkAnswer(" + ex.id + ")");
+var bSpeak = document.createElement("button");
+bSpeak.type = "button";
+bSpeak.className = "btn btn-speak";
+bSpeak.textContent = "🔊 Nghe câu Anh";
+bSpeak.setAttribute("onclick", "speakEx(" + i + ")");
+var bMic = document.createElement("button");
+bMic.type = "button";
+bMic.id = "mic-" + ex.id;
+bMic.className = "btn btn-mic";
+bMic.textContent = "🎤 Nói tiếng Việt";
+bMic.setAttribute("onclick", "startVoiceVi(" + ex.id + ")");
+var bHint = document.createElement("button");
+bHint.type = "button";
+bHint.className = "btn btn-hint";
+bHint.textContent = "💡 Từ vựng";
+bHint.setAttribute("onclick", "toggleBox('v-" + ex.id + "')");
+var bAns = document.createElement("button");
+bAns.type = "button";
+bAns.className = "btn btn-ans";
+bAns.textContent = "📖 Đáp án mẫu";
+bAns.setAttribute("onclick", "toggleBox('m-" + ex.id + "')");
+btnRow.appendChild(bCheck);
+btnRow.appendChild(bSpeak);
+btnRow.appendChild(bMic);
+btnRow.appendChild(bHint);
+btnRow.appendChild(bAns);
+card.appendChild(btnRow);
+var vBox = document.createElement("div");
+vBox.id = "v-" + ex.id;
+vBox.className = "layer-item hidden";
+vBox.style.marginTop = "10px";
+vBox.textContent = "Từ vựng: " + ex.vocab;
+card.appendChild(vBox);
+var mBox = document.createElement("div");
+mBox.id = "m-" + ex.id;
+mBox.className = "vi-model hidden";
+mBox.textContent = "Đáp án tham khảo: " + ex.model;
+card.appendChild(mBox);
+var fbBox = document.createElement("div");
+fbBox.id = "fb-" + ex.id;
+fbBox.className = "feedback hidden";
+card.appendChild(fbBox);
+box.appendChild(card);
+}
+}
+function toggleBox(id) {
+var el = document.getElementById(id);
+if (el) el.classList.toggle("hidden");
+}
+function onType(id) {
+clearTimeout(timers[id]);
+timers[id] = setTimeout(function() { checkAnswer(id); }, 1200);
+}
+function checkAnswer(id) {
+var ex = null;
+for (var i = 0; i < EXERCISES.length; i++) {
+if (EXERCISES[i].id === id) { ex = EXERCISES[i]; break; }
+}
+var val = (document.getElementById("in-" + id).value || "").toLowerCase().trim();
+var fb = document.getElementById("fb-" + id);
+if (!val) { fb.classList.add("hidden"); return; }
+var matched = [];
+var missing = [];
+for (var j = 0; j < ex.keys.length; j++) {
+if (val.indexOf(ex.keys[j]) !== -1) matched.push(ex.keys[j]);
+else missing.push(ex.keys[j]);
+}
+var ratio = matched.length / ex.keys.length;
+var pct = Math.round(ratio * 100);
+fb.classList.remove("hidden", "fb-ok", "fb-err");
+if (ratio >= 0.6) {
+fb.classList.add("fb-ok");
+fb.textContent = "🎉 Chính xác! Khớp " + pct + "% ý chính." + (missing.length ? " (Có thể thêm: " + missing.join(", ") + ")" : "");
+playBell(true);
+if (!completedSet[id]) {
+completedSet[id] = true;
+score += 10;
+updateStats();
+var badge = document.getElementById("badge-" + id);
+if (badge) badge.textContent = "✅ Đã đạt";
+}
+} else {
+fb.classList.add("fb-err");
+fb.textContent = "⚠️ Chưa đủ ý (" + pct + "%). Hãy bổ sung các từ khóa: " + missing.join(", ");
+playBell(false);
+}
+}
+function updateStats() {
+var count = Object.keys(completedSet).length;
+document.getElementById("scoreText").textContent = "🏆 Điểm: " + score + " điểm";
+document.getElementById("progressText").textContent = "✅ Hoàn thành: " + count + " / " + EXERCISES.length + " câu";
+}
+function resetProgress() {
+completedSet = {};
+score = 0;
+updateStats();
+renderPractice();
+}
+function startVoiceVi(id) {
+var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (!SR) {
+alert("Trình duyệt chưa hỗ trợ Micro. Hãy dùng Google Chrome hoặc Microsoft Edge!");
+return;
+}
+var btn = document.getElementById("mic-" + id);
+var ta = document.getElementById("in-" + id);
+var rec = new SR();
+rec.lang = "vi-VN";
+btn.textContent = "🛑 Đang nghe...";
+rec.onresult = function(e) {
+ta.value = e.results[0][0].transcript;
+checkAnswer(id);
+};
+rec.onend = function() {
+btn.textContent = "🎤 Nói tiếng Việt";
+};
+rec.start();
+}
+window.onload = function() {
+renderLessons();
+renderPractice();
+updateStats();
+loadVoices();
+};
+
+
+
+</script>
+</body>
+</html>
